@@ -1,5 +1,5 @@
 # Copyright (C) 2026 ic
-# This file is distributed under the GPL-3.0-or-later.
+# This file is distributed under the same license as the StyleSwitch plugin ( GPL-2.0-or-later OR CC-BY-SA-4.0 ).
 msgid ""
 msgstr ""
 "Project-Id-Version: StyleSwitch 1.0.0\n"
@@ -7,7 +7,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-21T18:17:37+00:00\n"
+"POT-Creation-Date: 2026-11-30T10:36:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -22,7 +22,7 @@ msgid "https://iiic.dev/style-switch"
 msgstr ""
 
 #. Description of the plugin
-msgid "A widget that lets visitors switch the site between a light and a dark color scheme. Built on the StyleSwitch library: alternate style sheets, prefers-color-scheme and a cookie with the visitor's choice."
+msgid "A widget, a block and a shortcode that let visitors switch the site between a light and a dark color scheme. Built on the StyleSwitch library: alternate style sheets, prefers-color-scheme and a cookie with the visitor's choice."
 msgstr ""
 
 #. Author of the plugin
@@ -33,462 +33,1322 @@ msgstr ""
 msgid "https://iiic.dev/"
 msgstr ""
 
-#: includes/class-settings.php:163
-msgid "Settings"
+#: style-switch.php:223 includes/class-help.php:1013
+#: includes/class-settings.php:280 includes/class-settings.php:289
+msgid "Light"
 msgstr ""
 
-#: includes/class-settings.php:173
-msgid "StyleSwitch settings"
+#: style-switch.php:229 includes/class-help.php:1014
+#: includes/class-settings.php:281 includes/class-settings.php:296
+msgid "Dark"
 msgstr ""
 
-#: includes/class-settings.php:222
-msgid "Styles"
+#: style-switch.php:607 includes/class-settings.php:365
+#: includes/class-widget.php:82
+msgid "Color scheme"
 msgstr ""
 
-#: includes/class-settings.php:223
-msgid "The style sheets the visitor switches between. The style sheets of the plugin only set the CSS property color-scheme of the page, the colors come from the theme ( for example with the CSS function light-dark() )."
+#: style-switch.php:613
+msgid "off"
 msgstr ""
 
-#: includes/class-settings.php:226
-msgid "Behavior"
+#: style-switch.php:616
+msgid "on"
 msgstr ""
 
-#: includes/class-settings.php:230
-msgid "Cookie"
+#: style-switch.php:630 includes/class-help.php:478 includes/class-help.php:624
+#: includes/class-settings.php:444
+msgid "Without style (naked HTML)"
 msgstr ""
 
 #. translators: %s: name of the cookie
-#: includes/class-settings.php:232
+#: style-switch.php:751
+#, php-format
+msgid "When you choose a color scheme of this site, your choice is saved in the cookie \"%s\" in your browser, so that the site is shown in the same color scheme on your next visit. The cookie contains only the addresses of the style sheets of this site and whether each of them is turned on. It is not used to identify or track you."
+msgstr ""
+
+#: includes/class-help.php:95 includes/class-help.php:96
+#: includes/class-help.php:169
+msgid "StyleSwitch help"
+msgstr ""
+
+#: includes/class-help.php:145
+msgid "How it works"
+msgstr ""
+
+#: includes/class-help.php:146
+msgid "Status on this site"
+msgstr ""
+
+#: includes/class-help.php:147
+msgid "What you need"
+msgstr ""
+
+#: includes/class-help.php:148
+msgid "Step 1: Put the switch on the site"
+msgstr ""
+
+#: includes/class-help.php:149
+msgid "Step 2: Set up the switch"
+msgstr ""
+
+#: includes/class-help.php:150
+msgid "Step 3: Try it on the site"
+msgstr ""
+
+#: includes/class-help.php:151
+msgid "What the settings mean"
+msgstr ""
+
+#: includes/class-help.php:152
+msgid "Page cache and static copies of the site"
+msgstr ""
+
+#: includes/class-help.php:153
+msgid "Cookie and privacy policy"
+msgstr ""
+
+#: includes/class-help.php:154
+msgid "For theme developers"
+msgstr ""
+
+#: includes/class-help.php:155
+msgid "Troubleshooting"
+msgstr ""
+
+#: includes/class-help.php:174
+msgid "StyleSwitch adds a switch to your site with which visitors choose between the light and the dark look of the site. Until they choose, the site follows the light or dark mode of their computer or phone. The choice is remembered, so the site keeps the chosen look on every page and on the next visit."
+msgstr ""
+
+#. translators: %s: link to the section "Status on this site"
+#: includes/class-help.php:178
+#, php-format
+msgid "This help is written for beginners: what the plugin does, how to put the switch on the site step by step and what each setting means. You do not need to know CSS or programming, only the part for theme developers is technical. The table <a href=\"%s\">Status on this site</a> shows what is already done."
+msgstr ""
+
+#: includes/class-help.php:184 includes/class-settings.php:699
+msgid "Widgets"
+msgstr ""
+
+#: includes/class-help.php:185
+msgid "Settings → StyleSwitch"
+msgstr ""
+
+#: includes/class-help.php:186
+msgid "View the site"
+msgstr ""
+
+#: includes/class-help.php:188 includes/class-help.php:189
+msgid "Contents"
+msgstr ""
+
+#. translators: 1: CSS property color-scheme, 2: link to the section "What you
+#. need"
+#: includes/class-help.php:235
+#, php-format
+msgid "<strong>Two styles.</strong> The plugin has two tiny style sheets, light and dark. They only tell the browser whether the page is light or dark (the CSS property %1$s). The colors themselves come from your theme, see <a href=\"%2$s\">What you need</a>."
+msgstr ""
+
+#: includes/class-help.php:239
+msgid "<strong>Before the visitor chooses,</strong> the site follows the light or dark mode of the visitor's system. You can also start always with the light or always with the dark style."
+msgstr ""
+
+#: includes/class-help.php:240
+msgid "<strong>A click on the switch</strong> changes the look at once, without reloading the page, also in the other open tabs with your site."
+msgstr ""
+
+#: includes/class-help.php:241
+msgid "<strong>The choice is stored in a cookie</strong> in the visitor's browser, for a year by default. The cookie only remembers the choice, it does not identify or track anyone."
+msgstr ""
+
+#: includes/class-help.php:242
+msgid "<strong>No flash of the other style.</strong> The chosen style is used from the first moment the page is shown, also with a page cache."
+msgstr ""
+
+#: includes/class-help.php:243
+msgid "<strong>Firefox</strong> also offers both styles in its menu View → Page Style."
+msgstr ""
+
+#: includes/class-help.php:246
+msgid "The plugin connects to no other servers and collects no data. Its files are loaded only on the pages with the switch."
+msgstr ""
+
+#: includes/class-help.php:253
+msgid "An overview by the current settings of this site. After each step reload this page and check whether the row got a green tick."
+msgstr ""
+
+#: includes/class-help.php:272
+msgid "Done:"
+msgstr ""
+
+#: includes/class-help.php:273
+msgid "To do:"
+msgstr ""
+
+#: includes/class-help.php:274
+msgid "Information:"
+msgstr ""
+
+#. translators: 1: name of the theme, 2: link to the section "Step 1"
+#: includes/class-help.php:304
+#, php-format
+msgid "%1$s is a block theme: put the StyleSwitch block into its header or footer in Appearance → Editor, see <a href=\"%2$s\">Step 1</a>."
+msgstr ""
+
+#. translators: 1: name of the theme, 2: number of widget areas
+#: includes/class-help.php:311
+#, php-format
+msgid "The theme %1$s has %2$d widget area."
+msgid_plural "The theme %1$s has %2$d widget areas."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: name of the theme
+#: includes/class-help.php:319
+#, php-format
+msgid "The theme %s has no widget areas. The switch can be only in the content of the pages, as a block or a shortcode."
+msgstr ""
+
+#: includes/class-help.php:324
+msgid "Theme"
+msgstr ""
+
+#: includes/class-help.php:333
+msgid "Switch on the site"
+msgstr ""
+
+#: includes/class-help.php:335
+msgid "widget"
+msgstr ""
+
+#: includes/class-help.php:336
+msgid "block"
+msgstr ""
+
+#: includes/class-help.php:337
+msgid "shortcode"
+msgstr ""
+
+#. translators: 1: name of the widget area, 2: "widget", "block" or
+#. "shortcode", 3: name of the form control ( switch, drop-down list, radio
+#. buttons )
+#: includes/class-help.php:343
+#, php-format
+msgid "Widget area %1$s – %2$s, form control: %3$s"
+msgstr ""
+
+#: includes/class-help.php:352
+msgid "(no title)"
+msgstr ""
+
+#. translators: 1: type of the content ( page, post, template part… ), 2: title
+#. of the content, 3: "block" or "shortcode", 4: name of the form control (
+#. switch, drop-down list, radio buttons )
+#: includes/class-help.php:358
+#, php-format
+msgid "%1$s %2$s – %3$s, form control: %4$s"
+msgstr ""
+
+#. translators: %s: link to the section "Step 1"
+#: includes/class-help.php:372
+#, php-format
+msgid "Not on the site yet – <a href=\"%s\">Step 1</a>."
+msgstr ""
+
+#: includes/class-help.php:379
+msgid "On a page where more of them are shown, visitors see only the first one."
+msgstr ""
+
+#: includes/class-help.php:410
+msgid "(shown as a drop-down list, the switch is only for two styles)"
+msgstr ""
+
+#: includes/class-help.php:421
+msgid "Secure connection (HTTPS)"
+msgstr ""
+
+#: includes/class-help.php:424
+msgid "The site runs on HTTPS."
+msgstr ""
+
+#. translators: 1: http://, 2: host name of the site, e.g. localhost
+#: includes/class-help.php:433
+#, php-format
+msgid "The site runs on %1$s without HTTPS. Browsers show the switch here only because %2$s is an address of this computer – the public site needs HTTPS."
+msgstr ""
+
+#. translators: 1: http://, 2: link to the section "What you need"
+#: includes/class-help.php:445
+#, php-format
+msgid "The site runs on %1$s without HTTPS, so browsers do not show the switch to visitors, see <a href=\"%2$s\">What you need</a>. Hostings usually offer a free certificate, then change the address of the site to https:// in Settings → General."
+msgstr ""
+
+#: includes/class-help.php:470
+msgid "Styles to switch between"
+msgstr ""
+
+#. translators: %s: name of the filter
+#: includes/class-help.php:483
+#, php-format
+msgid "adjusted by the active theme or another plugin (filter %s)."
+msgstr ""
+
+#. translators: %s: name of the style
+#: includes/class-help.php:509
+#, php-format
+msgid "Always the style %s"
+msgstr ""
+
+#. translators: 1: name of the default style, 2: name of the dark style
+#: includes/class-help.php:513
+#, php-format
+msgid "The style %1$s, or %2$s when the visitor's system is in dark mode"
+msgstr ""
+
+#. translators: 1: name of the default style, 2: name of another style, 3:
+#. media query
+#: includes/class-help.php:520
+#, php-format
+msgid "The style %1$s, or %2$s while %3$s matches"
+msgstr ""
+
+#: includes/class-help.php:527
+msgid "Before the visitor chooses"
+msgstr ""
+
+#. translators: %s: CSS function light-dark()
+#: includes/class-help.php:540
+#, php-format
+msgid "The files of the theme use the CSS function %s, so its colors most likely switch with the styles."
+msgstr ""
+
+#. translators: 1: CSS function light-dark(), 2: link to the section "Step 3"
+#: includes/class-help.php:546
+#, php-format
+msgid "The CSS function %1$s was not found in the files of the theme. The switch may change only form fields and scroll bars – try it (<a href=\"%2$s\">Step 3</a>)."
+msgstr ""
+
+#. translators: %s: CSS media query prefers-color-scheme
+#: includes/class-help.php:554
+#, php-format
+msgid "The style sheets of the theme also use %s: colors set this way follow only the system of the visitor and the switch does not change them."
+msgstr ""
+
+#: includes/class-help.php:559
+msgid "Colors of the theme"
+msgstr ""
+
+#: includes/class-help.php:571
+msgid "Applied on the server, already in the HTML of the page."
+msgstr ""
+
+#: includes/class-help.php:572
+msgid "Applied by a short script in the browser, before the page is shown."
+msgstr ""
+
+#. translators: %s: name of the filter
+#: includes/class-help.php:576
+#, php-format
+msgid "Set by the active theme or another plugin (filter %s)."
+msgstr ""
+
+#. translators: 1: name of the constant WP_CACHE, 2: link to the section "Page
+#. cache"
+#: includes/class-help.php:584
+#, php-format
+msgid "The site has a page cache turned on (%1$s): turn off applying the choice on the server, see <a href=\"%2$s\">Page cache</a>."
+msgstr ""
+
+#: includes/class-help.php:590
+msgid "Choice of the visitor"
+msgstr ""
+
+#: includes/class-help.php:602 includes/class-help.php:1055
+#: includes/class-settings.php:234
+msgid "Cookie"
+msgstr ""
+
+#. translators: 1: name of the cookie, 2: number of days
+#: includes/class-help.php:605
+#, php-format
+msgid "%1$s, the choice is kept for %2$d day"
+msgid_plural "%1$s, the choice is kept for %2$d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-help.php:619 includes/class-help.php:1076
+#: includes/class-settings.php:243 includes/class-settings.php:435
+msgid "Style without CSS"
+msgstr ""
+
+#: includes/class-help.php:621
+msgid "Off"
+msgstr ""
+
+#. translators: date format of the CSS Naked Day ( month and day ), see
+#. https://www.php.net/manual/datetime.format.php
+#: includes/class-help.php:629
+msgid "F j"
+msgstr ""
+
+#. translators: 1: name of the style without CSS, 2: month and day
+#: includes/class-help.php:635
+#, php-format
+msgid "On, as %1$s, switched on automatically on %2$s"
+msgstr ""
+
+#. translators: %s: name of the style without CSS
+#: includes/class-help.php:641
+#, php-format
+msgid "On, as %s"
+msgstr ""
+
+#. translators: %s: link to the section "Step 1"
+#: includes/class-help.php:655
+#, php-format
+msgid "<strong>A place for the switch:</strong> the header or the footer of a block theme, a widget area of a classic theme (sidebar, footer), or the content of a page. See <a href=\"%s\">Step 1</a>."
+msgstr ""
+
+#. translators: 1: CSS function light-dark(), 2: link to the section
+#. "Troubleshooting"
+#: includes/class-help.php:660
+#, php-format
+msgid "<strong>A theme whose colors follow the light and dark mode.</strong> Modern themes write the colors with the CSS function %1$s (a light and a dark color at once), these switch completely. With other themes the switch changes only what the browser draws itself (form fields, scroll bars). What to do then is in <a href=\"%2$s\">Troubleshooting</a>."
+msgstr ""
+
+#: includes/class-help.php:664
+msgid "<strong>Visitors with a current browser.</strong> The switch needs JavaScript and the Cookie Store API: Chrome and Edge 87 or newer, Firefox 140 or newer, Safari 18.4 or newer. Visitors with an older browser just do not see the switch, the site works for them as before."
+msgstr ""
+
+#: includes/class-help.php:665
+msgid "<strong>A site on HTTPS.</strong> Browsers offer the Cookie Store API only on secure pages, on an address starting with http:// the switch is not shown. Addresses of your own computer, such as localhost, are an exception – the switch can work there and still be missing on the public site."
+msgstr ""
+
+#: includes/class-help.php:674 includes/class-widget.php:23
+msgid "StyleSwitch – light / dark"
+msgstr ""
+
+#: includes/class-help.php:676
+msgid "The switch is a block (and a widget for the classic widget screen), usually it goes into the header, the footer or the sidebar of the site. Where to put it depends on the theme, the row Theme in the status table above says which kind yours is."
+msgstr ""
+
+#: includes/class-help.php:678
+msgid "Block theme: the Site Editor"
+msgstr ""
+
+#. translators: %s: URL of Appearance → Editor
+#: includes/class-help.php:683
+#, php-format
+msgid "In the administration open <a href=\"%s\">Appearance → Editor</a>."
+msgstr ""
+
+#: includes/class-help.php:686
+msgid "Open <strong>Patterns</strong> and in <strong>Template parts</strong> choose <strong>Header</strong> (or Footer), or open a template."
+msgstr ""
+
+#: includes/class-help.php:687
+msgid "Click the place where the switch should be, then the blue <strong>+</strong> button (Add block) and type <kbd>StyleSwitch</kbd> into the search field."
+msgstr ""
+
+#. translators: %s: name of the block
+#: includes/class-help.php:690
+#, php-format
+msgid "Click %s. In the sidebar on the right you can change its title and form control."
+msgstr ""
+
+#: includes/class-help.php:693
+msgid "Save with the <strong>Save</strong> button at the top right."
+msgstr ""
+
+#: includes/class-help.php:698
+msgid "Classic theme: a widget area"
+msgstr ""
+
+#. translators: %s: URL of Appearance → Widgets
+#: includes/class-help.php:703
+#, php-format
+msgid "In the administration open <a href=\"%s\">Appearance → Widgets</a>."
+msgstr ""
+
+#: includes/class-help.php:706
+msgid "Click the name of the widget area where the switch should be, so that the area opens."
+msgstr ""
+
+#: includes/class-help.php:707
+msgid "Click the blue <strong>+</strong> button (Add block) at the top left and type <kbd>StyleSwitch</kbd> into the search field."
+msgstr ""
+
+#. translators: %s: name of the block
+#: includes/class-help.php:710
+#, php-format
+msgid "Click %s. The block is added into the open widget area, you can move it with the arrows in its toolbar."
+msgstr ""
+
+#: includes/class-help.php:713
+msgid "Save with the <strong>Update</strong> button at the top right."
+msgstr ""
+
+#: includes/class-help.php:717
+msgid "Classic widget screen"
+msgstr ""
+
+#. translators: %s: name of the widget
+#: includes/class-help.php:721
+#, php-format
+msgid "When Appearance → Widgets shows a list of available widgets on the left instead of blocks, the site uses the classic widget screen. Drag %s into a widget area on the right (or click it, choose the area and click <strong>Add Widget</strong>). Then click <strong>Save</strong> in the widget."
+msgstr ""
+
+#. translators: %s: URL of the widgets in the Customizer
+#: includes/class-help.php:728
+#, php-format
+msgid "The same can be done in <a href=\"%s\">Appearance → Customize → Widgets</a>, where you see the result in a preview at once. The change goes to the site with the <strong>Publish</strong> button."
+msgstr ""
+
+#: includes/class-help.php:733
+msgid "In the content of a page, or anywhere with a shortcode"
+msgstr ""
+
+#. translators: %s: name of the block
+#: includes/class-help.php:737
+#, php-format
+msgid "In the editor of a page or a post add the block %s the same way. Where blocks cannot be used (the classic editor, a text widget, a page builder), write the shortcode:"
+msgstr ""
+
+#. translators: 1: attribute title, 2: attribute format, 3: value switch, 4:
+#. value select, 5: value radios
+#: includes/class-help.php:745
+#, php-format
+msgid "Both attributes are optional: %1$s is the caption, %2$s the form control – %3$s (default), %4$s or %5$s."
+msgstr ""
+
+#: includes/class-help.php:753
+msgid "Only one switch is shown on a page – widget, block and shortcode together. When a page has more of them, visitors see only the first one."
+msgstr ""
+
+#: includes/class-help.php:764
+msgid "The block and the widget have two settings: the block shows them in the sidebar on the right when you click it, the widget when you click it in the widget area. The shortcode has the same two as its attributes, see Step 1."
+msgstr ""
+
+#. translators: %s: the default caption
+#: includes/class-help.php:772
+#, php-format
+msgid "<strong>Title</strong> – the caption next to the switch, for example <em>Dark mode</em>. When it is empty, %s from Settings → StyleSwitch is used."
+msgstr ""
+
+#: includes/class-help.php:780
+msgid "<strong>Form control</strong> – what the visitor clicks:"
+msgstr ""
+
+#: includes/class-help.php:784
+msgid "<strong>Switch</strong> – a toggle like on a phone, the default. Only for two styles, with more of them a drop-down list is shown instead."
+msgstr ""
+
+#: includes/class-help.php:785
+msgid "<strong>Drop-down list</strong> – takes little space, suits more styles."
+msgstr ""
+
+#: includes/class-help.php:786
+msgid "<strong>Radio buttons</strong> – all styles are visible at once, one below the other."
+msgstr ""
+
+#. translators: %s: URL of Settings → StyleSwitch
+#: includes/class-help.php:796
+#, php-format
+msgid "Save the changes. Everything else is shared by all switches on the site and is set in <a href=\"%s\">Settings → StyleSwitch</a>."
+msgstr ""
+
+#: includes/class-help.php:801
+msgid "Preview with the current settings"
+msgstr ""
+
+#: includes/class-help.php:806
+msgid "This is how the three form controls look with the texts from the settings. You can click them, but here they switch nothing. On the site the theme may give them a different look."
+msgstr ""
+
+#: includes/class-help.php:824
+msgid "The switch is only for two styles. With the current settings there are more of them, so a drop-down list is shown instead."
+msgstr ""
+
+#. translators: %s: URL of the site
+#: includes/class-help.php:974
+#, php-format
+msgid "Open <a href=\"%s\">your site</a> and find the switch in the widget area."
+msgstr ""
+
+#: includes/class-help.php:977
+msgid "Click it. The colors of the page change at once."
+msgstr ""
+
+#: includes/class-help.php:978
+msgid "Go to another page or reload the page (<kbd>F5</kbd>). The chosen style stays."
+msgstr ""
+
+#: includes/class-help.php:979
+msgid "To see the site as a new visitor, open it in a private window (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>, in Firefox <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>). Until you click the switch there, the site follows the light or dark mode of your system – in Windows 11 it is in Settings → Personalization → Colors, on a Mac in System Settings → Appearance."
+msgstr ""
+
+#. translators: %s: link to the section "Troubleshooting"
+#: includes/class-help.php:986
+#, php-format
+msgid "Nothing changes after the click? See <a href=\"%s\">Troubleshooting</a>."
+msgstr ""
+
+#. translators: %s: URL of Settings → StyleSwitch
+#: includes/class-help.php:999
+#, php-format
+msgid "All StyleSwitch widgets share the settings in <a href=\"%s\">Settings → StyleSwitch</a>. For most sites the defaults are fine and you do not have to change anything. Empty text fields use the default text shown in grey, in the language of the site."
+msgstr ""
+
+#: includes/class-help.php:1004 includes/class-settings.php:226
+msgid "Styles"
+msgstr ""
+
+#: includes/class-help.php:1008 includes/class-settings.php:277
+msgid "Style before the visitor chooses"
+msgstr ""
+
+#. translators: 1: "By the operating system of the visitor", 2: "Light", 3:
+#. "Dark"
+#: includes/class-help.php:1011
+#, php-format
+msgid "<strong>%1$s</strong> (recommended): light for visitors with a light system, dark for those with a dark one. <strong>%2$s</strong> or <strong>%3$s</strong>: always this style, until the visitor chooses the other one."
+msgstr ""
+
+#: includes/class-help.php:1012 includes/class-settings.php:279
+msgid "By the operating system of the visitor"
+msgstr ""
+
+#: includes/class-help.php:1018 includes/class-settings.php:288
+msgid "Name of the light style"
+msgstr ""
+
+#: includes/class-help.php:1018 includes/class-settings.php:295
+msgid "Name of the dark style"
+msgstr ""
+
+#: includes/class-help.php:1019
+msgid "What the visitor reads in the widget, for example <em>Day</em> and <em>Night</em>. Empty fields use <em>Light</em> and <em>Dark</em>."
+msgstr ""
+
+#: includes/class-help.php:1024 includes/class-settings.php:621
+msgid "The active theme or another plugin adjusts the styles with the filter style_switch_styles, it can override the settings in this section."
+msgstr ""
+
+#: includes/class-help.php:1027 includes/class-help.php:1103
+#: includes/class-settings.php:230
+msgid "Behavior"
+msgstr ""
+
+#: includes/class-help.php:1029 includes/class-settings.php:305
+msgid "Follow it only until the visitor chooses a style"
+msgstr ""
+
+#: includes/class-help.php:1029
+msgid "recommended, the choice of the visitor is kept."
+msgstr ""
+
+#: includes/class-help.php:1030 includes/class-settings.php:306
+msgid "Always follow it, even when the visitor has chosen a style ( the choice is deleted )"
+msgstr ""
+
+#: includes/class-help.php:1030
+msgid "the site follows the system again."
+msgstr ""
+
+#: includes/class-help.php:1031 includes/class-settings.php:307
+msgid "Never follow it in the widget"
+msgstr ""
+
+#: includes/class-help.php:1031
+msgid "the widget does not react until the page is loaded again."
+msgstr ""
+
+#: includes/class-help.php:1036 includes/class-settings.php:302
+msgid "When the operating system switches between light and dark colors"
+msgstr ""
+
+#: includes/class-help.php:1037
+msgid "Many phones and computers turn on dark mode in the evening by themselves. This setting says what the widget does when it happens while the page is open:"
+msgstr ""
+
+#: includes/class-help.php:1041 includes/class-settings.php:313
+msgid "Order"
+msgstr ""
+
+#: includes/class-help.php:1042
+msgid "Offers the styles in reverse order, for example the dark one first. With the switch it also swaps which style is \"off\" and which \"on\"."
+msgstr ""
+
+#: includes/class-help.php:1045 includes/class-settings.php:320
+msgid "Server side"
+msgstr ""
+
+#. translators: %s: link to the section "Page cache and static copies of the
+#. site"
+#: includes/class-help.php:1048
+#, php-format
+msgid "Leave it on, unless the site uses a page cache, see <a href=\"%s\">Page cache and static copies of the site</a>."
+msgstr ""
+
+#: includes/class-help.php:1059 includes/class-settings.php:328
+msgid "Keep the choice for ( days )"
+msgstr ""
+
+#: includes/class-help.php:1060
+msgid "How long the browser remembers the choice, 365 is a year. After that the site follows the system of the visitor again."
+msgstr ""
+
+#: includes/class-help.php:1063 includes/class-settings.php:336
+msgid "Path"
+msgstr ""
+
+#: includes/class-help.php:1064
+msgid "Leave <code>/</code>, the choice then applies to the whole site. A path such as <code>/blog/</code> limits it to that part of the site."
+msgstr ""
+
+#: includes/class-help.php:1067 includes/class-settings.php:354
+msgid "Partitioned"
+msgstr ""
+
+#: includes/class-help.php:1068
+msgid "Technical security properties of the cookie. Leave the defaults (Strict, partitioned), unless a developer tells you otherwise."
+msgstr ""
+
+#: includes/class-help.php:1073 includes/class-settings.php:239
+msgid "Texts"
+msgstr ""
+
+#: includes/class-help.php:1074
+msgid "All texts of the form controls. A caption for one form control (switch, drop-down list, radio buttons) replaces the title of the widget only for that control. The texts of the switch turned off and on are by default the names of the two styles, so the switch shows which style is on."
+msgstr ""
+
+#: includes/class-help.php:1077
+msgid "Adds one more choice: the page completely without design, only text, pictures and links, as in the early days of the web. The CSS Naked Day (9 April) is a day on which some sites show themselves without CSS, to celebrate clean HTML. The plugin can switch to this style on that day automatically and back the next day. With this style there are three choices, so the widget shows a drop-down list instead of the switch."
+msgstr ""
+
+#: includes/class-help.php:1079 includes/class-settings.php:247
+msgid "Markup of the form control"
+msgstr ""
+
+#. translators: %s: name of the setting "Switch: look"
+#: includes/class-help.php:1083
+#, php-format
+msgid "Mostly for developers: which HTML elements and class names StyleSwitch uses in the widget. %s loads the look of the switch from the plugin – turn it off only when your theme styles the switch itself. Otherwise you can leave this section as it is."
+msgstr ""
+
+#: includes/class-help.php:1084 includes/class-settings.php:513
+msgid "Switch: look"
+msgstr ""
+
+#: includes/class-help.php:1088 includes/class-settings.php:721
+msgid "Fixed settings"
+msgstr ""
+
+#: includes/class-help.php:1089
+msgid "The table at the end of the settings page lists the settings of the StyleSwitch library which the plugin sets itself, with the reason. It is only for information."
+msgstr ""
+
+#: includes/class-help.php:1096
+msgid "Caching plugins (for example WP Super Cache, W3 Total Cache or LiteSpeed Cache) and some hostings store the finished HTML of a page and send the same copy to all visitors. The server then cannot put the choice of each visitor into the page – the style of one visitor could be stored and shown to everybody."
+msgstr ""
+
+#. translators: 1: URL of Settings → StyleSwitch, 2: name of the section
+#. "Behavior", 3: name of the setting
+#: includes/class-help.php:1101
+#, php-format
+msgid "In <a href=\"%1$s\">Settings → StyleSwitch</a>, section %2$s, turn off %3$s and save the settings."
+msgstr ""
+
+#: includes/class-help.php:1104 includes/class-settings.php:321
+msgid "Apply the choice of the visitor already in the HTML of the page"
+msgstr ""
+
+#: includes/class-help.php:1106
+msgid "Clear the cache in the caching plugin, so that no page with the old HTML is left."
+msgstr ""
+
+#: includes/class-help.php:1110
+msgid "A short script in the page then applies the choice in the browser, still before the page is shown, so the page does not flash either."
+msgstr ""
+
+#: includes/class-help.php:1112
+msgid "Static copy of the site"
+msgstr ""
+
+#: includes/class-help.php:1113
+msgid "The same applies to a site exported into plain HTML files (for example for GitHub Pages). Moreover, the addresses of the style sheets of the plugin must be the same on every page: complete (<code>https://…</code>) or from the root of the site (<code>/wp-content/…</code>), never relative like <code>../wp-content/…</code>. The browser stores them in the cookie exactly as they are written in the page, so with relative addresses the choice would work only on pages in the same folder."
+msgstr ""
+
+#. translators: %s: name of the filter
+#: includes/class-help.php:1117
+#, php-format
+msgid "A tool which generates the copy can turn off applying the choice on the server only while it exports, with the filter %s."
+msgstr ""
+
+#. translators: %s: name of the cookie
+#: includes/class-help.php:1131
+#, php-format
+msgid "The cookie %s is created only when the visitor clicks the switch. It contains only the addresses of the style sheets of this site and whether each of them is turned on."
+msgstr ""
+
+#: includes/class-help.php:1134
+msgid "It remembers a setting the visitor chose themselves, like a cookie with the chosen language. Such functional cookies usually do not need consent in a cookie banner, but describe them in the privacy policy."
+msgstr ""
+
+#. translators: %s: URL of the Privacy Policy Guide
+#: includes/class-help.php:1137
+#, php-format
+msgid "The plugin suggests a paragraph for it: open <a href=\"%s\">Settings → Privacy → Policy Guide</a>, find StyleSwitch and copy the text into your privacy policy."
+msgstr ""
+
+#. translators: 1: CSS property color-scheme, 2: CSS function light-dark()
+#: includes/class-help.php:1151
+#, php-format
+msgid "The plugin switches only the CSS property %1$s of the page. Write the colors of the theme with %2$s, the first color is for the light style, the second one for the dark style:"
+msgstr ""
+
+#. translators: %s: CSS media query prefers-color-scheme
+#: includes/class-help.php:1173
+#, php-format
+msgid "Do not set the colors in %s, they would follow only the system and the switch could not change them. Without the plugin the page uses the light colors."
+msgstr ""
+
+#: includes/class-help.php:1177
+msgid "Filters of the plugin:"
+msgstr ""
+
+#. translators: %s: name of the filter
+#: includes/class-help.php:1181
+#, php-format
+msgid "%s – the style sheets to switch between: names, addresses, the media query and the default style. A theme can offer its own style sheets with it."
+msgstr ""
+
+#. translators: %s: name of the filter
+#: includes/class-help.php:1183
+#, php-format
+msgid "%s – the settings passed to the StyleSwitch library."
+msgstr ""
+
+#. translators: %s: name of the filter
+#: includes/class-help.php:1185
+#, php-format
+msgid "%s – whether the choice is applied already on the server."
+msgstr ""
+
+#. translators: 1: name of the block, 2: the shortcode, 3: name of the action
+#: includes/class-help.php:1198
+#, php-format
+msgid "A block theme can put the block %1$s into its templates and template parts, a classic theme can print the switch with %2$s in a template. The action %3$s fires when the switch is output (only the first one on a page is)."
+msgstr ""
+
+#. translators: %s: link to the documentation of the StyleSwitch library
+#: includes/class-help.php:1207
+#, php-format
+msgid "More is in the file readme.txt of the plugin and in the %s."
+msgstr ""
+
+#: includes/class-help.php:1208
+msgid "documentation of StyleSwitch"
+msgstr ""
+
+#: includes/class-help.php:1219
+msgid "The switch changes nothing, or only form fields and scroll bars"
+msgstr ""
+
+#. translators: %s: CSS function light-dark()
+#: includes/class-help.php:1221
+#, php-format
+msgid "The theme does not write its colors with %s. You can:"
+msgstr ""
+
+#. translators: %s: CSS function light-dark()
+#: includes/class-help.php:1225
+#, php-format
+msgid "ask the author of the theme for a dark mode with %s,"
+msgstr ""
+
+#: includes/class-help.php:1226
+msgid "choose a theme which supports a dark mode,"
+msgstr ""
+
+#. translators: %s: link to the section "For theme developers"
+#: includes/class-help.php:1229
+#, php-format
+msgid "or let a developer add the dark colors, see <a href=\"%s\">For theme developers</a>."
+msgstr ""
+
+#: includes/class-help.php:1235
+msgid "The site stays dark (or light) whatever the switch says"
+msgstr ""
+
+#. translators: 1: CSS media query prefers-color-scheme, 2: CSS function
+#. light-dark()
+#: includes/class-help.php:1239
+#, php-format
+msgid "The theme sets the colors by the system of the visitor with %1$s. The widget cannot switch such colors, they have to be rewritten with %2$s."
+msgstr ""
+
+#: includes/class-help.php:1245
+msgid "The switch is not on the site"
+msgstr ""
+
+#. translators: %s: link to the section "Status on this site"
+#: includes/class-help.php:1250
+#, php-format
+msgid "Is the switch saved in a widget area, a template or a published page? See the row Switch on the site in <a href=\"%s\">Status on this site</a>."
+msgstr ""
+
+#: includes/class-help.php:1253
+msgid "Does the theme show this widget area on the page? Some themes show the sidebar only with posts, or hide it on phones."
+msgstr ""
+
+#. translators: %s: link to the section "What you need"
+#: includes/class-help.php:1256
+#, php-format
+msgid "The switch needs JavaScript, a current browser and a site on HTTPS, see <a href=\"%s\">What you need</a>."
+msgstr ""
+
+#: includes/class-help.php:1259
+msgid "A caching plugin may still send the old HTML: clear its cache."
+msgstr ""
+
+#: includes/class-help.php:1263
+msgid "The page flashes in the other style when it loads"
+msgstr ""
+
+#. translators: %s: link to the section "Page cache"
+#: includes/class-help.php:1268
+#, php-format
+msgid "With a page cache, turn off applying the choice on the server, see <a href=\"%s\">Page cache</a>."
+msgstr ""
+
+#. translators: %s: folder of the plugin
+#: includes/class-help.php:1273
+#, php-format
+msgid "Plugins which optimize CSS and JavaScript (combine, minify, defer or delay them) can break the switch. Exclude the plugin from it: everything in %s and its short script in the page."
+msgstr ""
+
+#: includes/class-help.php:1279
+msgid "The choice is forgotten"
+msgstr ""
+
+#: includes/class-help.php:1282
+msgid "The browser deletes cookies when it is closed (a private window, or such a setting of the browser)."
+msgstr ""
+
+#: includes/class-help.php:1283
+msgid "The path of the cookie in Settings → StyleSwitch is not <code>/</code>, so the choice applies only to a part of the site."
+msgstr ""
+
+#. translators: %s: link to the section "Static copy of the site"
+#: includes/class-help.php:1286
+#, php-format
+msgid "On a static copy of the site the addresses of the style sheets are relative, see <a href=\"%s\">Static copy of the site</a>."
+msgstr ""
+
+#: includes/class-help.php:1292
+msgid "Other visitors see my style"
+msgstr ""
+
+#. translators: %s: link to the section "Page cache"
+#: includes/class-help.php:1296
+#, php-format
+msgid "The page cache stored a page with your choice. Turn off applying the choice on the server and clear the cache, see <a href=\"%s\">Page cache</a>."
+msgstr ""
+
+#: includes/class-help.php:1360
+msgid "Switch"
+msgstr ""
+
+#: includes/class-help.php:1361 includes/class-widget.php:86
+#: blocks/switch/index.js:39
+msgid "Drop-down list"
+msgstr ""
+
+#: includes/class-help.php:1362 includes/class-widget.php:87
+#: blocks/switch/index.js:40
+msgid "Radio buttons"
+msgstr ""
+
+#: includes/class-help.php:1370
+msgid "There are fewer than two styles, so there is nothing to switch between and the switch is not shown."
+msgstr ""
+
+#: includes/class-help.php:1438
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/class-settings.php:165 blocks/switch/index.js:25
+msgid "Settings"
+msgstr ""
+
+#: includes/class-settings.php:166 includes/class-widget.php:107
+msgid "Help"
+msgstr ""
+
+#: includes/class-settings.php:177
+msgid "StyleSwitch settings"
+msgstr ""
+
+#: includes/class-settings.php:227
+msgid "The style sheets the visitor switches between. The style sheets of the plugin only set the CSS property color-scheme of the page, the colors come from the theme ( for example with the CSS function light-dark() )."
+msgstr ""
+
+#. translators: %s: name of the cookie
+#: includes/class-settings.php:236
 #, php-format
 msgid "The choice of the visitor is stored in the cookie \"%s\" ( its name cannot be changed, see the fixed settings below )."
 msgstr ""
 
-#: includes/class-settings.php:235
-msgid "Texts"
-msgstr ""
-
-#: includes/class-settings.php:236
+#: includes/class-settings.php:240
 msgid "Empty fields use the default text shown in grey."
 msgstr ""
 
-#: includes/class-settings.php:239 includes/class-settings.php:431
-msgid "Style without CSS"
-msgstr ""
-
-#: includes/class-settings.php:240
+#: includes/class-settings.php:244
 msgid "Offers the page without any CSS ( naked HTML ) as one more style, for example for the CSS Naked Day. There are three styles then, so the widget shows a drop-down list instead of a switch."
 msgstr ""
 
-#: includes/class-settings.php:243
-msgid "Markup of the form control"
-msgstr ""
-
-#: includes/class-settings.php:244
+#: includes/class-settings.php:248
 msgid "HTML which StyleSwitch builds in the widget."
 msgstr ""
 
-#: includes/class-settings.php:266
+#: includes/class-settings.php:270
 msgid "Role of the style sheet in the document ( persistent, preferred, alternate ) as a tooltip. Meant for developers."
 msgstr ""
 
-#: includes/class-settings.php:273
-msgid "Style before the visitor chooses"
-msgstr ""
-
-#: includes/class-settings.php:275
-msgid "By the operating system of the visitor"
-msgstr ""
-
-#: includes/class-settings.php:276 includes/class-settings.php:285 style-switch.php:178
-msgid "Light"
-msgstr ""
-
-#: includes/class-settings.php:277 includes/class-settings.php:292 style-switch.php:184
-msgid "Dark"
-msgstr ""
-
-#: includes/class-settings.php:279
+#: includes/class-settings.php:283
 msgid "By the operating system: the dark style sheet gets media=\"(prefers-color-scheme: dark)\" ( \"preferred\" style sheet ). Light or dark: the other style is only an \"alternate\" style sheet, used after the visitor chooses it."
 msgstr ""
 
-#: includes/class-settings.php:284
-msgid "Name of the light style"
-msgstr ""
-
-#: includes/class-settings.php:286
+#: includes/class-settings.php:290
 msgid "Attribute title of the style sheet, shown in the widget ( and in Firefox in View → Page Style )."
 msgstr ""
 
-#: includes/class-settings.php:291
-msgid "Name of the dark style"
-msgstr ""
-
-#: includes/class-settings.php:298
-msgid "When the operating system switches between light and dark colors"
-msgstr ""
-
-#: includes/class-settings.php:301
-msgid "Follow it only until the visitor chooses a style"
-msgstr ""
-
-#: includes/class-settings.php:302
-msgid "Always follow it, even when the visitor has chosen a style ( the choice is deleted )"
-msgstr ""
-
-#: includes/class-settings.php:303
-msgid "Never follow it in the widget"
-msgstr ""
-
-#: includes/class-settings.php:309
-msgid "Order"
-msgstr ""
-
-#: includes/class-settings.php:310
+#: includes/class-settings.php:314
 msgid "Offer the styles in reverse order"
 msgstr ""
 
-#: includes/class-settings.php:316
-msgid "Server side"
+#: includes/class-settings.php:322
+msgid "The page is shown in the chosen style from the first moment. Turn it off when the HTML of the pages is cached for all visitors together ( full page cache ), the choice is then applied by a short script in the page before it is shown."
 msgstr ""
 
-#: includes/class-settings.php:317
-msgid "Apply the choice of the visitor already in the HTML of the page"
-msgstr ""
-
-#: includes/class-settings.php:318
-msgid "The page is shown in the chosen style from the first moment. Turn it off when the HTML of the pages is cached for all visitors together ( full page cache ), the choice is then applied by JavaScript after the page loads."
-msgstr ""
-
-#: includes/class-settings.php:324
-msgid "Keep the choice for ( days )"
-msgstr ""
-
-#: includes/class-settings.php:332
-msgid "Path"
-msgstr ""
-
-#: includes/class-settings.php:334
+#: includes/class-settings.php:338
 msgid "Part of the site the choice applies to, \"/\" is the whole domain."
 msgstr ""
 
-#: includes/class-settings.php:350
-msgid "Partitioned"
-msgstr ""
-
-#: includes/class-settings.php:351
+#: includes/class-settings.php:355
 msgid "Partitioned cookie ( CHIPS )"
 msgstr ""
 
-#: includes/class-settings.php:353
+#: includes/class-settings.php:357
 msgid "When the site is embedded in another site, the choice is kept separately there."
 msgstr ""
 
-#: includes/class-settings.php:359
+#: includes/class-settings.php:363
 msgid "Caption of the form control"
 msgstr ""
 
-#: includes/class-settings.php:361 includes/class-widget.php:89 style-switch.php:481
-msgid "Color scheme"
-msgstr ""
-
-#: includes/class-settings.php:362
+#: includes/class-settings.php:366
 msgid "Used when the widget has no title."
 msgstr ""
 
-#: includes/class-settings.php:367
+#: includes/class-settings.php:371
 msgid "Caption of the switch"
 msgstr ""
 
-#: includes/class-settings.php:369
+#: includes/class-settings.php:373
 msgid "Only for the switch, instead of the title of the widget."
 msgstr ""
 
-#: includes/class-settings.php:374
+#: includes/class-settings.php:378
 msgid "Tooltip of the switch"
 msgstr ""
 
-#: includes/class-settings.php:380
+#: includes/class-settings.php:384
 msgid "Text of the switch turned off"
 msgstr ""
 
-#: includes/class-settings.php:382
+#: includes/class-settings.php:386
 msgid "name of the first style"
 msgstr ""
 
-#: includes/class-settings.php:387
+#: includes/class-settings.php:391
 msgid "Text of the switch turned on"
 msgstr ""
 
-#: includes/class-settings.php:389
+#: includes/class-settings.php:393
 msgid "name of the second style"
 msgstr ""
 
-#: includes/class-settings.php:394
+#: includes/class-settings.php:398
 msgid "Divider in the tooltip of the switch"
 msgstr ""
 
-#: includes/class-settings.php:397
+#: includes/class-settings.php:401
 msgid "Joins the roles of the style sheets when they are shown as the tooltip ( see Markup ). Spaces are kept."
 msgstr ""
 
-#: includes/class-settings.php:402
+#: includes/class-settings.php:406
 msgid "Caption of the drop-down list"
 msgstr ""
 
-#: includes/class-settings.php:404
+#: includes/class-settings.php:408
 msgid "Only for the drop-down list, instead of the title of the widget."
 msgstr ""
 
-#: includes/class-settings.php:409
+#: includes/class-settings.php:413
 msgid "Group of the styles in the drop-down list"
 msgstr ""
 
-#: includes/class-settings.php:411
+#: includes/class-settings.php:415
 msgid "Label of the optgroup with the styles. Empty: no group."
 msgstr ""
 
-#: includes/class-settings.php:416
+#: includes/class-settings.php:420
 msgid "Group of the style without CSS in the drop-down list"
 msgstr ""
 
-#: includes/class-settings.php:418
+#: includes/class-settings.php:422
 msgid "Label of the optgroup with the style without CSS. Empty: no group."
 msgstr ""
 
-#: includes/class-settings.php:423
+#: includes/class-settings.php:427
 msgid "Caption of the radio buttons"
 msgstr ""
 
-#: includes/class-settings.php:425
+#: includes/class-settings.php:429
 msgid "Only for the radio buttons, instead of the title of the widget."
 msgstr ""
 
-#: includes/class-settings.php:432
+#: includes/class-settings.php:436
 msgid "Offer the page without any CSS as one more style"
 msgstr ""
 
-#: includes/class-settings.php:438
+#: includes/class-settings.php:442
 msgid "Name of the style without CSS"
 msgstr ""
 
-#: includes/class-settings.php:440 style-switch.php:504
-msgid "Without style (naked HTML)"
-msgstr ""
-
-#: includes/class-settings.php:445
+#: includes/class-settings.php:449
 msgid "CSS Naked Day"
 msgstr ""
 
-#: includes/class-settings.php:446
+#: includes/class-settings.php:450
 msgid "Switch to the style without CSS automatically on the day below and back the next day"
 msgstr ""
 
-#: includes/class-settings.php:448
+#: includes/class-settings.php:452
 msgid "Needs the style without CSS turned on. The day is the date of the visitor."
 msgstr ""
 
-#: includes/class-settings.php:453
+#: includes/class-settings.php:457
 msgid "Month of the CSS Naked Day"
 msgstr ""
 
-#: includes/class-settings.php:460
+#: includes/class-settings.php:464
 msgid "Day of the CSS Naked Day"
 msgstr ""
 
-#: includes/class-settings.php:469
+#: includes/class-settings.php:473
 msgid "Prefix of the id"
 msgstr ""
 
-#: includes/class-settings.php:471
+#: includes/class-settings.php:475
 msgid "A random string is appended. Letters, digits, \"-\" and \"_\"."
 msgstr ""
 
-#: includes/class-settings.php:476
+#: includes/class-settings.php:480
 msgid "Switch: element of the caption"
 msgstr ""
 
-#: includes/class-settings.php:483
+#: includes/class-settings.php:487
 msgid "Switch: element of the state text"
 msgstr ""
 
-#: includes/class-settings.php:490
+#: includes/class-settings.php:494
 msgid "Switch: class of the label"
 msgstr ""
 
-#: includes/class-settings.php:492
+#: includes/class-settings.php:496
 msgid "StyleSwitch uses \"switch\" by default, the plugin uses its own class because themes often style \"switch\"."
 msgstr ""
 
-#: includes/class-settings.php:497
+#: includes/class-settings.php:501
 msgid "Switch: class of the visual switch"
 msgstr ""
 
-#: includes/class-settings.php:503
+#: includes/class-settings.php:507
 msgid "Switch: class of the state"
 msgstr ""
 
-#: includes/class-settings.php:509
-msgid "Switch: look"
-msgstr ""
-
-#: includes/class-settings.php:510
+#: includes/class-settings.php:514
 msgid "Load the built-in look of the switch"
 msgstr ""
 
-#: includes/class-settings.php:511
+#: includes/class-settings.php:515
 msgid "assets/css/switch.css, it expects the default class names above. Turn it off when the theme styles the switch."
 msgstr ""
 
-#: includes/class-settings.php:516
+#: includes/class-settings.php:520
 msgid "Switch: roles"
 msgstr ""
 
-#: includes/class-settings.php:517
+#: includes/class-settings.php:521
 msgid "Roles of the style sheets as the tooltip"
 msgstr ""
 
-#: includes/class-settings.php:524
+#: includes/class-settings.php:528
 msgid "Drop-down list: element of the caption"
 msgstr ""
 
-#: includes/class-settings.php:531
+#: includes/class-settings.php:535
 msgid "Drop-down list: roles"
 msgstr ""
 
-#: includes/class-settings.php:532
+#: includes/class-settings.php:536
 msgid "Roles of the style sheets as tooltips of the options"
 msgstr ""
 
-#: includes/class-settings.php:539
+#: includes/class-settings.php:543
 msgid "Radio buttons: element of the caption"
 msgstr ""
 
-#: includes/class-settings.php:546
+#: includes/class-settings.php:550
 msgid "Radio buttons: roles"
 msgstr ""
 
-#: includes/class-settings.php:547
+#: includes/class-settings.php:551
 msgid "Roles of the style sheets as tooltips of the items"
 msgstr ""
 
-#: includes/class-settings.php:617
-msgid "The active theme or another plugin adjusts the styles with the filter style_switch_styles, it can override the settings in this section."
+#: includes/class-settings.php:698
+msgid "Settings of the StyleSwitch library for all StyleSwitch widgets, blocks and shortcodes. The title and the type of the form control ( switch, drop-down list, radio buttons ) are set in each of them."
 msgstr ""
 
-#: includes/class-settings.php:694
-msgid "Settings of the StyleSwitch library for all StyleSwitch widgets. The title of the widget and the type of the form control ( switch, drop-down list, radio buttons ) are set in each widget."
+#: includes/class-settings.php:701
+msgid "Help for beginners"
 msgstr ""
 
-#: includes/class-settings.php:695
-msgid "Widgets"
-msgstr ""
-
-#: includes/class-settings.php:697
+#: includes/class-settings.php:703
 msgid "Documentation of StyleSwitch"
 msgstr ""
 
-#: includes/class-settings.php:700
-msgid "The StyleSwitch widget is not in any widget area yet, nothing is shown on the site."
+#: includes/class-settings.php:708
+msgid "The switch is not on the site yet: there is no StyleSwitch widget in a widget area and no published page or template with the block or the shortcode."
 msgstr ""
 
-#: includes/class-settings.php:710
-msgid "Fixed settings"
+#: includes/class-settings.php:709
+msgid "How to put the switch on the site"
 msgstr ""
 
-#: includes/class-settings.php:711
+#: includes/class-settings.php:722
 msgid "These settings of StyleSwitch are given by the plugin."
 msgstr ""
 
-#: includes/class-settings.php:715
+#: includes/class-settings.php:726
 msgid "Setting"
 msgstr ""
 
-#: includes/class-settings.php:716
+#: includes/class-settings.php:727
 msgid "Value"
 msgstr ""
 
-#: includes/class-settings.php:717
+#: includes/class-settings.php:728
 msgid "Why"
 msgstr ""
 
-#: includes/class-settings.php:741
-msgid "The widget writes the settings into the element with this id."
+#: includes/class-settings.php:752
+msgid "The plugin writes the settings into the element with this id."
 msgstr ""
 
-#: includes/class-settings.php:742
-msgid "The widget outputs the element <style-switch>, StyleSwitch fills it with the form control."
+#: includes/class-settings.php:753
+msgid "The plugin outputs the element <style-switch>, StyleSwitch fills it with the form control."
 msgstr ""
 
-#: includes/class-settings.php:743
+#: includes/class-settings.php:754
 msgid "The cookie listener ( live switching ) and the server side work with all style sheets of the page."
 msgstr ""
 
-#: includes/class-settings.php:744
+#: includes/class-settings.php:755
 msgid "The cookie listener, bundled without changes, has the name hard-coded."
 msgstr ""
 
-#: includes/class-settings.php:745
-msgid "per widget"
+#: includes/class-settings.php:756
+msgid "per switch"
 msgstr ""
 
-#: includes/class-settings.php:745
-msgid "Set in each widget."
+#: includes/class-settings.php:756
+msgid "Set in each widget, block and shortcode."
 msgstr ""
 
-#: includes/class-settings.php:746
-msgid "Used only when there is no container, the widget always outputs one."
+#: includes/class-settings.php:757
+msgid "Used only when there is no container, the plugin always outputs one."
 msgstr ""
 
-#: includes/class-settings.php:747
-msgid "The widget needs StyleSwitch to run by itself after it loads."
-msgstr ""
-
-#: includes/class-widget.php:23
-msgid "StyleSwitch – light / dark"
+#: includes/class-settings.php:758
+msgid "The plugin needs StyleSwitch to run by itself after it loads."
 msgstr ""
 
 #: includes/class-widget.php:26
 msgid "Lets visitors switch the site between the light and the dark color scheme."
 msgstr ""
 
-#: includes/class-widget.php:92
+#: includes/class-widget.php:85 blocks/switch/index.js:38
 msgid "Switch (for two styles, otherwise a drop-down list)"
 msgstr ""
 
-#: includes/class-widget.php:93
-msgid "Drop-down list"
-msgstr ""
-
-#: includes/class-widget.php:94
-msgid "Radio buttons"
-msgstr ""
-
-#: includes/class-widget.php:98
+#: includes/class-widget.php:91
 msgid "Title:"
 msgstr ""
 
-#: includes/class-widget.php:102
+#: includes/class-widget.php:95
 msgid "Form control:"
 msgstr ""
 
-#: includes/class-widget.php:109
-msgid "Only one StyleSwitch widget is shown on a page. Visitors without JavaScript or with a browser without the Cookie Store API do not see it."
+#: includes/class-widget.php:102
+msgid "Only one switch is shown on a page ( widget, block or shortcode ). Visitors without JavaScript, with an older browser or on a site without HTTPS do not see it."
 msgstr ""
 
-#: includes/class-widget.php:111
+#: includes/class-widget.php:105
 msgid "More settings: Settings → StyleSwitch"
 msgstr ""
 
-#: style-switch.php:487
-msgid "off"
+#: blocks/switch/index.js:27
+msgid "Title"
 msgstr ""
 
-#: style-switch.php:490
-msgid "on"
+#: blocks/switch/index.js:28
+msgid "The caption of the form control. Empty: the caption from Settings → StyleSwitch."
 msgstr ""
 
-#. translators: %s: name of the cookie
-#: style-switch.php:583
-#, php-format
-msgid "When you choose a color scheme of this site, your choice is saved in the cookie \"%s\" in your browser, so that the site is shown in the same color scheme on your next visit. The cookie contains only the addresses of the style sheets of this site and whether each of them is turned on. It is not used to identify or track you."
+#: blocks/switch/index.js:35
+msgid "Form control"
+msgstr ""
+
+#: blocks/switch/index.js:49
+msgid "Only one switch is shown on a page. The other texts and the look are in Settings → StyleSwitch."
+msgstr ""
+
+#: blocks/switch/block.json
+msgctxt "block title"
+msgid "StyleSwitch – light / dark"
+msgstr ""
+
+#: blocks/switch/block.json
+msgctxt "block description"
+msgid "Lets visitors switch the site between the light and the dark color scheme."
+msgstr ""
+
+#: blocks/switch/block.json
+msgctxt "block keyword"
+msgid "dark mode"
+msgstr ""
+
+#: blocks/switch/block.json
+msgctxt "block keyword"
+msgid "color scheme"
+msgstr ""
+
+#: blocks/switch/block.json
+msgctxt "block keyword"
+msgid "night mode"
 msgstr ""

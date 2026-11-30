@@ -2,18 +2,35 @@
 /**
  * Plugin Name:       StyleSwitch
  * Plugin URI:        https://iiic.dev/style-switch
- * Description:       A widget that lets visitors switch the site between a light and a dark color scheme. Built on the StyleSwitch library: alternate style sheets, prefers-color-scheme and a cookie with the visitor's choice.
+ * Description:       A widget, a block and a shortcode that let visitors switch the site between a light and a dark color scheme. Built on the StyleSwitch library: alternate style sheets, prefers-color-scheme and a cookie with the visitor's choice.
  * Version:           1.0.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            ic
  * Author URI:        https://iiic.dev/
- * License:           GPL-3.0-or-later
- * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
+ * License:           GPL-2.0-or-later OR CC-BY-SA-4.0
+ * License URI:       https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * Text Domain:       style-switch
  * Domain Path:       /languages
  *
  * @package StyleSwitch
+ *
+ * @todo : [2026-11-22] Vydání na wordpress.org – před nahráním ZIPu ( https://wordpress.org/plugins/developers/add/ ):
+ *         1. Plugin URI vracela 404 – po zveřejnění stránky ověřit, že odpovídá a je o pluginu.
+ *         2. ZIP: php bin/build-zip.php → dist/style-switch-{verze}.zip, bez souborů z .distignore ( vývojové soubory,
+ *            assets/img – bannery, ikony a screenshoty patří do SVN /assets/ ) a bez těchto @todo.
+ *         3. Licence: přibalená knihovna assets/js/style-switch.js má v hlavičce jen CC-BY-SA-4.0, ta je jen
+ *            jednosměrně kompatibilní s GPLv3 – recenzent se může ptát. Odpověď je v readme.txt → Credits; dotaz by
+ *            odpadl, kdyby byla knihovna StyleSwitch duálně licencovaná i v upstream repozitáři.
+ * @todo : [2026-11-30] Vydání na wordpress.org – hned po nahrání ZIPu: slug se tvoří z Plugin Name, ze „StyleSwitch“
+ *         vznikne „styleswitch“. Na stránce odeslaného pluginu ho ( jednou, dokud nezačne recenze ) změnit na
+ *         „style-switch“ – musí se shodovat s Text Domain, jinak plugin nepůjde překládat na translate.wordpress.org.
+ *         Když už odkaz na změnu nebude, napsat o změnu v odpovědi na e-mail z recenze ( po schválení už nejde ).
+ * @todo : [2026-11-22] Vydání na wordpress.org – po schválení:
+ *         1. SVN klient ( TortoiseSVN nebo svn z příkazové řádky ), SVN heslo z profilu na wordpress.org
+ *            a zapnuté dvoufázové ověření ( povinné pro účty s přístupem do SVN ).
+ *         2. SVN: trunk/ = obsah ZIPu z bin/build-zip.php, tags/1.0.0/ = kopie trunku, assets/ = obsah assets/img.
+ *         3. U obrázků v SVN svn propset svn:mime-type image/png *.png, jinak se v katalogu stahují místo zobrazení.
  */
 
 namespace StyleSwitch;
@@ -26,8 +43,14 @@ const VERSION = '1.0.0';
 /** Main file of the plugin. */
 const PLUGIN_FILE = __FILE__;
 
-/** Version of the bundled StyleSwitch library ( assets/js/style-switch.mjs ), used as ?ver of its files. */
+/** Version of the bundled StyleSwitch library ( LIBRARY_FILE ), used as ?ver of its files. */
 const LIBRARY_VERSION = '1.4.2';
+
+/**
+ * The StyleSwitch library, style-switch.mjs in the library. Bundled with the extension .js, because some servers do not
+ * send .mjs files as JavaScript and browsers refuse such a module.
+ */
+const LIBRARY_FILE = 'assets/js/style-switch.js';
 
 /** Handle of the StyleSwitch script module. */
 const HANDLE = 'style-switch';
@@ -43,6 +66,12 @@ const PERSISTENT_STYLE_HANDLE = 'style-switch-persistent';
 
 /** Prefix of the handles of the switchable style sheets, the key from style_switch_styles is appended. */
 const STYLE_HANDLE_PREFIX = 'style-switch-style-';
+
+/** WordPress appends it to the handle of a style sheet to get the id of its link element. */
+const STYLE_ID_SUFFIX = '-css';
+
+/** Script which applies the visitor's choice in the browser when the server does not, inlined into the page. */
+const EARLY_CHOICE_SCRIPT = 'assets/js/early-choice.js';
 
 /** Keys of the default styles. */
 const STYLE_LIGHT = 'light';
@@ -65,6 +94,15 @@ const SWITCH_CLASS_NAME = 'style-switch-toggle';
 
 /** Id base of the widget, its instances are stored in the option widget_style_switch. */
 const WIDGET_ID_BASE = 'style_switch';
+
+/** Name of the block ( blocks/switch/block.json ). */
+const BLOCK_NAME = 'style-switch/switch';
+
+/** Tag of the shortcode. */
+const SHORTCODE = 'style_switch';
+
+/** Action fired when the switch is output, StyleSwitch fills only the first one on a page. */
+const RENDERED_ACTION = 'style_switch_rendered';
 
 /** Output formats of StyleSwitch ( StyleSwitch.OUTPUT_FORMATS ). */
 const FORMAT_SWITCH = 'switch';
@@ -141,8 +179,15 @@ const LIBRARY_DEFAULTS = array(
 
 require_once __DIR__ . '/includes/class-settings.php';
 require_once __DIR__ . '/includes/class-widget.php';
+require_once __DIR__ . '/includes/class-block.php';
+require_once __DIR__ . '/includes/class-shortcode.php';
+require_once __DIR__ . '/includes/class-placements.php';
+require_once __DIR__ . '/includes/class-help.php';
 
 Settings::init();
+Block::init();
+Shortcode::init();
+Help::init();
 
 /**
  * Loads the translations bundled in the folder languages ( style-switch-{locale}.l10n.php or .mo ).
@@ -238,34 +283,32 @@ function get_styles(): array {
 }
 
 /**
- * Whether the widget is placed in an active widget area.
+ * Registers the style sheet with the look of the "switch" output format, also used by the block in the editor.
  */
-function is_widget_used(): bool {
-	return (bool) is_active_widget( false, false, WIDGET_ID_BASE, true );
+function register_assets(): void {
+	wp_register_style( SWITCH_STYLE_HANDLE, plugins_url( 'assets/css/switch.css', __FILE__ ), array(), VERSION );
 }
+add_action( 'init', __NAMESPACE__ . '\\register_assets', 5 ); // Before the block is registered ( init, 10 ).
 
 /**
- * Whether some instance of the widget uses the given output format.
+ * Output formats of the switches known before the page is printed: in the widget areas and in the content of the
+ * current post or page. Empty when there is none.
  *
- * @param string $format One of FORMATS.
+ * Other switches ( in the templates of a block theme, a shortcode in a template of a classic theme ) enqueue the assets
+ * themselves when they are rendered, see render_switch().
+ *
+ * @return string[] Values of FORMATS.
  */
-function is_format_used( string $format ): bool {
-	global $wp_widget_factory;
-
-	$widget = $wp_widget_factory instanceof \WP_Widget_Factory ? $wp_widget_factory->get_widget_object( WIDGET_ID_BASE ) : null;
-	if ( ! $widget instanceof \WP_Widget ) {
-		return false;
+function get_formats_on_page(): array {
+	$formats = array();
+	foreach ( array_merge( Placements::get_widget_areas(), Placements::get_in_queried_content() ) as $placed ) {
+		$formats[] = Widget::get_format( $placed['instance'] );
 	}
-	foreach ( $widget->get_settings() as $instance ) {
-		if ( is_array( $instance ) && Widget::get_format( $instance ) === $format ) {
-			return true;
-		}
-	}
-	return false;
+	return array_values( array_unique( $formats ) );
 }
 
 /**
- * Enqueues the switchable style sheets and both scripts, only when the widget is used.
+ * Enqueues the switchable style sheets and both scripts, only on pages with the switch.
  *
  * Output order: the default style sheet ( persistent ), then every style sheet with a title in the order of
  * get_styles() – with a media query as "preferred", without it as "alternate", the default one again as
@@ -273,9 +316,32 @@ function is_format_used( string $format ): bool {
  * head so that they come after the style sheets of the theme.
  */
 function enqueue_assets(): void {
-	if ( ! is_widget_used() ) {
+	$formats = get_formats_on_page();
+	if ( ! $formats ) {
 		return;
 	}
+	enqueue_switch_assets();
+	if ( in_array( FORMAT_SWITCH, $formats, true ) ) {
+		enqueue_switch_style();
+	}
+}
+add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\enqueue_assets', 100 );
+
+/**
+ * Enqueues the look of the "switch" output format, when it is turned on in the settings.
+ */
+function enqueue_switch_style(): void {
+	if ( Settings::get( 'switch_css' ) && count( get_styles() ) >= 2 ) {
+		wp_enqueue_style( SWITCH_STYLE_HANDLE );
+	}
+}
+
+/**
+ * Enqueues the style sheets and the scripts of the switch, see enqueue_assets(). Also called by render_switch(),
+ * when the switch was not known before the page was printed – in a classic theme WordPress then prints them in the
+ * footer, in a block theme the templates are rendered before the head, so they still go to the head.
+ */
+function enqueue_switch_assets(): void {
 	$styles = get_styles();
 	if ( count( $styles ) < 2 ) {
 		return; // Nothing to switch between.
@@ -298,14 +364,9 @@ function enqueue_assets(): void {
 		}
 	}
 
-	if ( Settings::get( 'switch_css' ) && is_format_used( FORMAT_SWITCH ) ) {
-		wp_enqueue_style( SWITCH_STYLE_HANDLE, plugins_url( 'assets/css/switch.css', __FILE__ ), array(), VERSION );
-	}
-
 	wp_enqueue_script_module( LISTENER_HANDLE, plugins_url( 'assets/js/style-switch-cookie-listener-example.js', __FILE__ ), array(), LIBRARY_VERSION );
-	wp_enqueue_script_module( HANDLE, plugins_url( 'assets/js/style-switch.mjs', __FILE__ ), array(), LIBRARY_VERSION );
+	wp_enqueue_script_module( HANDLE, plugins_url( LIBRARY_FILE, __FILE__ ), array(), LIBRARY_VERSION );
 }
-add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\\enqueue_assets', 100 );
 
 /**
  * Whether today ( in the time zone of the site ) is the CSS Naked Day from the settings.
@@ -316,31 +377,48 @@ function is_naked_day(): bool {
 }
 
 /**
+ * Whether the style chosen by the visitor is applied on the server, already in the HTML of the page. Otherwise the
+ * script from get_early_choice_script() applies it in the browser.
+ */
+function is_choice_applied_on_server(): bool {
+	static $apply = null;
+
+	if ( null === $apply ) {
+		/**
+		 * Filters whether the style chosen by the visitor is applied already in the HTML of the page.
+		 *
+		 * Return false when the HTML of the pages is the same for all visitors ( full page cache, a static copy of the
+		 * site ). A short inline script after the style sheets of the plugin then applies the choice in the browser,
+		 * before the page is shown.
+		 *
+		 * @param bool $apply Apply the choice on the server, default from the settings page ( on ).
+		 */
+		$apply = (bool) apply_filters( 'style_switch_apply_choice_on_server', (bool) Settings::get( 'apply_on_server' ) );
+	}
+
+	return $apply;
+}
+
+/**
  * Path of the style sheet chosen by the visitor ( NAKED_STYLE_PATH for the page without CSS ), or null when the visitor
- * has not chosen yet, the cookie points to a style sheet this plugin does not offer or the widget is not used.
+ * has not chosen yet, the cookie points to a style sheet this plugin does not offer, the switch is not on the page
+ * ( its assets are not enqueued, at least not yet ) or the choice is not applied on the server.
  *
  * The cookie is written by StyleSwitch, e.g. {"https://example.com/…/dark.css":{"disabled":false},…}.
  */
 function get_chosen_path(): ?string {
 	static $chosen = false;
 
+	// Not cached: the assets of a switch found only while the page is printed are enqueued later, see render_switch().
+	if ( ! wp_style_is( PERSISTENT_STYLE_HANDLE ) || ! is_choice_applied_on_server() ) {
+		return null;
+	}
 	if ( false !== $chosen ) {
 		return $chosen;
 	}
 	$chosen = null;
 
-	/**
-	 * Filters whether the style chosen by the visitor is applied already in the HTML of the page.
-	 *
-	 * Without it the page is shown in the default style first and switched by JavaScript after it loads. Return false
-	 * when the HTML of the pages is cached for all visitors together ( full page cache ).
-	 *
-	 * @param bool $apply Apply the choice on the server, default from the settings page ( on ).
-	 */
-	if ( ! apply_filters( 'style_switch_apply_choice_on_server', (bool) Settings::get( 'apply_on_server' ) ) ) {
-		return $chosen;
-	}
-	if ( ! isset( $_COOKIE[ COOKIE_NAME ] ) || ! is_string( $_COOKIE[ COOKIE_NAME ] ) || ! is_widget_used() ) {
+	if ( ! isset( $_COOKIE[ COOKIE_NAME ] ) || ! is_string( $_COOKIE[ COOKIE_NAME ] ) ) {
 		return $chosen;
 	}
 	// The value is JSON: it is decoded, its structure checked and the path is only compared with known URLs below.
@@ -401,11 +479,43 @@ function apply_choice_to_link( \WP_HTML_Tag_Processor $processor, string $chosen
 }
 
 /**
+ * Inline script which applies the style chosen by the visitor in the browser, before the page is shown. It changes the
+ * link elements of the plugin the same way as apply_choice_to_link() does on the server. Used instead of it when the
+ * choice is not applied on the server ( is_choice_applied_on_server() ).
+ *
+ * @return string The script element, empty when the script file cannot be read.
+ */
+function get_early_choice_script(): string {
+	$code = file_get_contents( __DIR__ . '/' . EARLY_CHOICE_SCRIPT ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file of the plugin, inlined into the page.
+	if ( ! is_string( $code ) || '' === trim( $code ) ) {
+		return '';
+	}
+	$code = (string) preg_replace( '~^\s*/\*\*.*?\*/~s', '', $code, 1 ); // The leading doc comment of the file is not needed in every page.
+
+	$ids = array( PERSISTENT_STYLE_HANDLE . STYLE_ID_SUFFIX );
+	foreach ( array_keys( get_styles() ) as $key ) {
+		$ids[] = STYLE_HANDLE_PREFIX . $key . STYLE_ID_SUFFIX;
+	}
+	$settings = array(
+		'cookie'   => COOKIE_NAME,
+		'ids'      => $ids,
+		'naked'    => (bool) Settings::get( 'naked_use' ),
+		'nakedDay' => array(
+			'month' => (int) Settings::get( 'naked_day_month' ),
+			'day'   => (int) Settings::get( 'naked_day_day' ),
+		),
+	);
+
+	return wp_get_inline_script_tag( $code, array( 'data-settings' => (string) wp_json_encode( $settings ) ) );
+}
+
+/**
  * Adjusts the link elements of style sheets.
  *
  * - Style sheets of the plugin: removes media="all" ( StyleSwitch takes every link with a matching media attribute for
  *   the one preferred by media ) and applies the style chosen by the visitor, so the page is shown in the chosen style
- *   from the first paint.
+ *   from the first paint. When the choice is not applied on the server, the script from get_early_choice_script()
+ *   follows the last of them and applies it in the browser.
  * - Other style sheets: with the naked style chosen every persistent style sheet is disabled, as the cookie listener
  *   does it after the page loads.
  *
@@ -416,29 +526,34 @@ function apply_choice_to_link( \WP_HTML_Tag_Processor $processor, string $chosen
 function filter_style_tag( $tag, $handle ) {
 	$is_own = PERSISTENT_STYLE_HANDLE === $handle || 0 === strpos( (string) $handle, STYLE_HANDLE_PREFIX );
 	$chosen = get_chosen_path();
-	if ( ! $is_own && NAKED_STYLE_PATH !== $chosen ) {
-		return $tag;
-	}
 
-	$processor = new \WP_HTML_Tag_Processor( (string) $tag );
-	while ( $processor->next_tag( 'link' ) ) {
-		if ( $is_own ) {
-			if ( in_array( $processor->get_attribute( 'media' ), array( 'all', '' ), true ) ) {
-				$processor->remove_attribute( 'media' );
-			}
-			if ( null !== $chosen ) {
-				apply_choice_to_link( $processor, $chosen );
-			}
-		} else {
-			$rel   = strtolower( trim( (string) $processor->get_attribute( 'rel' ) ) );
-			$title = $processor->get_attribute( 'title' );
-			if ( 'stylesheet' === $rel && ( ! is_string( $title ) || '' === $title ) ) {
-				$processor->set_attribute( 'disabled', true );
+	if ( $is_own || NAKED_STYLE_PATH === $chosen ) {
+		$processor = new \WP_HTML_Tag_Processor( (string) $tag );
+		while ( $processor->next_tag( 'link' ) ) {
+			if ( $is_own ) {
+				if ( in_array( $processor->get_attribute( 'media' ), array( 'all', '' ), true ) ) {
+					$processor->remove_attribute( 'media' );
+				}
+				if ( null !== $chosen ) {
+					apply_choice_to_link( $processor, $chosen );
+				}
+			} else {
+				$rel   = strtolower( trim( (string) $processor->get_attribute( 'rel' ) ) );
+				$title = $processor->get_attribute( 'title' );
+				if ( 'stylesheet' === $rel && ( ! is_string( $title ) || '' === $title ) ) {
+					$processor->set_attribute( 'disabled', true );
+				}
 			}
 		}
+		$tag = $processor->get_updated_html();
 	}
 
-	return $processor->get_updated_html();
+	// The switchable style sheets are printed in the order of get_styles(), the script needs all of them before it.
+	if ( $is_own && ! is_choice_applied_on_server() && STYLE_HANDLE_PREFIX . array_key_last( get_styles() ) === $handle ) {
+		$tag .= get_early_choice_script();
+	}
+
+	return $tag;
 }
 add_filter( 'style_loader_tag', __NAMESPACE__ . '\\filter_style_tag', 10, 2 );
 
@@ -472,6 +587,17 @@ function diff_settings( array $settings, array $defaults ): array {
  * @return array
  */
 function get_library_settings( array $instance ): array {
+	return diff_settings( get_full_library_settings( $instance ), LIBRARY_DEFAULTS );
+}
+
+/**
+ * All settings for StyleSwitch which the plugin sets, from the settings page and the widget instance, after the filter
+ * style_switch_settings. Also used by the preview of the form controls on the help page.
+ *
+ * @param array $instance Settings of the widget instance.
+ * @return array Of the structure of LIBRARY_DEFAULTS, LIBRARY_DEFAULTS when the filter returns something else.
+ */
+function get_full_library_settings( array $instance ): array {
 	$titles = array_column( get_styles(), 'title' );
 	if ( Settings::get( 'reverse_order' ) ) {
 		$titles = array_reverse( $titles );
@@ -551,7 +677,7 @@ function get_library_settings( array $instance ): array {
 	);
 
 	/**
-	 * Filters the settings passed to StyleSwitch, see StyleSwitch.DEFAULT_SETTINGS in assets/js/style-switch.mjs.
+	 * Filters the settings passed to StyleSwitch, see StyleSwitch.DEFAULT_SETTINGS in assets/js/style-switch.js.
 	 *
 	 * Do not change cookie.name, the cookie listener and the server side expect the default one.
 	 *
@@ -560,7 +686,49 @@ function get_library_settings( array $instance ): array {
 	 */
 	$settings = apply_filters( 'style_switch_settings', $settings, $instance );
 
-	return is_array( $settings ) ? diff_settings( $settings, LIBRARY_DEFAULTS ) : array();
+	return is_array( $settings ) ? $settings : LIBRARY_DEFAULTS;
+}
+
+/**
+ * Markup of the switch: the settings for StyleSwitch and the element StyleSwitch fills with the form control. Shared by
+ * the widget, the block and the shortcode.
+ *
+ * StyleSwitch reads one set of settings and fills only the first container on a page, so only the first switch on
+ * a page is output. Enqueues the assets when they are not enqueued yet ( the switch was not known before the page
+ * was printed, see enqueue_assets() ).
+ *
+ * @param array $instance Title and format: a widget instance, or the same from the block or the shortcode.
+ * @return string Empty when there is nothing to switch between or a switch is already on the page.
+ */
+function render_switch( array $instance ): string {
+	if ( did_action( RENDERED_ACTION ) || count( get_styles() ) < 2 ) {
+		return '';
+	}
+
+	if ( ! wp_style_is( PERSISTENT_STYLE_HANDLE ) ) {
+		enqueue_switch_assets();
+	}
+	if ( FORMAT_SWITCH === Widget::get_format( $instance ) ) {
+		enqueue_switch_style();
+	}
+
+	$html = wp_get_inline_script_tag(
+		(string) wp_json_encode( get_library_settings( $instance ) ),
+		array(
+			'type' => 'application/json',
+			'id'   => SETTINGS_ELEMENT_ID,
+		)
+	) . '<' . CONTAINER_ELEMENT . '></' . CONTAINER_ELEMENT . '>';
+
+	/**
+	 * Fires when the switch is output. Only the first switch on a page is output, the widgets, blocks and shortcodes
+	 * after it output nothing.
+	 *
+	 * @param array $instance Title and format of the switch.
+	 */
+	do_action( RENDERED_ACTION, $instance );
+
+	return $html;
 }
 
 /**

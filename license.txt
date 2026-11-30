@@ -1,0 +1,22 @@
+StyleSwitch for WordPress
+Copyright (C) 2026 ic ( https://iiic.dev/ )
+
+This plugin is dual-licensed. You may use, modify and distribute it under the terms of either:
+
+  * the GNU General Public License, version 2 or ( at your option ) any later version,
+    full text in licenses/GPL-2.0.txt, or https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+  * the Creative Commons Attribution-ShareAlike 4.0 International License,
+    full text in licenses/CC-BY-SA-4.0.txt, or https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+SPDX-License-Identifier: GPL-2.0-or-later OR CC-BY-SA-4.0
+
+This applies to all files of the plugin, including the bundled files of the StyleSwitch library
+( assets/js/style-switch.js – style-switch.mjs in the library, assets/js/style-switch-cookie-listener-example.js )
+and assets/css/switch.css, which is adapted from example-css/switch.css of the library. The library is published
+by the same author at https://github.com/iiic/StyleSwitch under CC BY-SA 4.0. The author also licenses the copies
+bundled in this plugin under the GPL as stated above. Their headers mention only CC-BY-SA-4.0, because they are
+kept byte-identical to the published library version 1.4.2.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
+the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.

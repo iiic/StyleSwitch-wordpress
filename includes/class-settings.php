@@ -152,7 +152,7 @@ final class Settings {
 	}
 
 	/**
-	 * Adds the link "Settings" to the row of the plugin on the Plugins screen.
+	 * Adds the links "Settings" and "Help" to the row of the plugin on the Plugins screen.
 	 *
 	 * @param array $links Action links of the plugin.
 	 * @return array
@@ -160,7 +160,11 @@ final class Settings {
 	public static function add_action_link( $links ) {
 		$links = (array) $links;
 		if ( current_user_can( self::CAPABILITY ) ) {
-			array_unshift( $links, '<a href="' . esc_url( self::get_page_url() ) . '">' . esc_html__( 'Settings', 'style-switch' ) . '</a>' );
+			array_unshift(
+				$links,
+				'<a href="' . esc_url( self::get_page_url() ) . '">' . esc_html__( 'Settings', 'style-switch' ) . '</a>',
+				'<a href="' . esc_url( Help::get_page_url() ) . '">' . esc_html__( 'Help', 'style-switch' ) . '</a>'
+			);
 		}
 		return $links;
 	}
@@ -315,7 +319,7 @@ final class Settings {
 				'type'        => self::TYPE_CHECKBOX,
 				'label'       => __( 'Server side', 'style-switch' ),
 				'text'        => __( 'Apply the choice of the visitor already in the HTML of the page', 'style-switch' ),
-				'description' => __( 'The page is shown in the chosen style from the first moment. Turn it off when the HTML of the pages is cached for all visitors together ( full page cache ), the choice is then applied by JavaScript after the page loads.', 'style-switch' ),
+				'description' => __( 'The page is shown in the chosen style from the first moment. Turn it off when the HTML of the pages is cached for all visitors together ( full page cache ), the choice is then applied by a short script in the page before it is shown.', 'style-switch' ),
 			),
 			// Cookie.
 			'cookie_days'            => array(
@@ -691,13 +695,20 @@ final class Settings {
 		<div class="wrap">
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
 			<p>
-				<?php esc_html_e( 'Settings of the StyleSwitch library for all StyleSwitch widgets. The title of the widget and the type of the form control ( switch, drop-down list, radio buttons ) are set in each widget.', 'style-switch' ); ?>
+				<?php esc_html_e( 'Settings of the StyleSwitch library for all StyleSwitch widgets, blocks and shortcodes. The title and the type of the form control ( switch, drop-down list, radio buttons ) are set in each of them.', 'style-switch' ); ?>
 				<a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Widgets', 'style-switch' ); ?></a>
+				·
+				<a href="<?php echo esc_url( Help::get_page_url() ); ?>"><?php esc_html_e( 'Help for beginners', 'style-switch' ); ?></a>
 				·
 				<a href="https://github.com/iiic/StyleSwitch#readme" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Documentation of StyleSwitch', 'style-switch' ); ?></a>
 			</p>
-			<?php if ( ! is_widget_used() ) : ?>
-				<div class="notice notice-warning inline"><p><?php esc_html_e( 'The StyleSwitch widget is not in any widget area yet, nothing is shown on the site.', 'style-switch' ); ?></p></div>
+			<?php if ( ! Placements::is_placed() ) : ?>
+				<div class="notice notice-warning inline">
+					<p>
+						<?php esc_html_e( 'The switch is not on the site yet: there is no StyleSwitch widget in a widget area and no published page or template with the block or the shortcode.', 'style-switch' ); ?>
+						<a href="<?php echo esc_url( Help::get_page_url( 'add-widget' ) ); ?>"><?php esc_html_e( 'How to put the switch on the site', 'style-switch' ); ?></a>
+					</p>
+				</div>
 			<?php endif; ?>
 			<form action="options.php" method="post">
 				<?php
@@ -738,13 +749,13 @@ final class Settings {
 	 */
 	private static function get_fixed_settings(): array {
 		return array(
-			'settingsIdentifier'                                  => array( SETTINGS_ELEMENT_ID, __( 'The widget writes the settings into the element with this id.', 'style-switch' ) ),
-			'customElementName, rootElementQS'                    => array( CONTAINER_ELEMENT, __( 'The widget outputs the element <style-switch>, StyleSwitch fills it with the form control.', 'style-switch' ) ),
+			'settingsIdentifier'                                  => array( SETTINGS_ELEMENT_ID, __( 'The plugin writes the settings into the element with this id.', 'style-switch' ) ),
+			'customElementName, rootElementQS'                    => array( CONTAINER_ELEMENT, __( 'The plugin outputs the element <style-switch>, StyleSwitch fills it with the form control.', 'style-switch' ) ),
 			'styleLinksQSA'                                       => array( 'link[rel~=stylesheet]', __( 'The cookie listener ( live switching ) and the server side work with all style sheets of the page.', 'style-switch' ) ),
 			'cookie.name'                                         => array( COOKIE_NAME, __( 'The cookie listener, bundled without changes, has the name hard-coded.', 'style-switch' ) ),
-			'resultSnippetAppearance.outputFormat'                => array( __( 'per widget', 'style-switch' ), __( 'Set in each widget.', 'style-switch' ) ),
-			'resultSnippetAppearance.defaultResultSnippetElement' => array( 'div', __( 'Used only when there is no container, the widget always outputs one.', 'style-switch' ) ),
-			'autoRun'                                             => array( 'true', __( 'The widget needs StyleSwitch to run by itself after it loads.', 'style-switch' ) ),
+			'resultSnippetAppearance.outputFormat'                => array( __( 'per switch', 'style-switch' ), __( 'Set in each widget, block and shortcode.', 'style-switch' ) ),
+			'resultSnippetAppearance.defaultResultSnippetElement' => array( 'div', __( 'Used only when there is no container, the plugin always outputs one.', 'style-switch' ) ),
+			'autoRun'                                             => array( 'true', __( 'The plugin needs StyleSwitch to run by itself after it loads.', 'style-switch' ) ),
 		);
 	}
 }

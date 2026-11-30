@@ -1,0 +1,2 @@
+# Built ZIP of the plugin ( php bin/build-zip.php ).
+/dist/

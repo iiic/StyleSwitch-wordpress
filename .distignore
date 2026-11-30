@@ -1,0 +1,17 @@
+# Files and folders left out of the plugin ZIP for wordpress.org ( php bin/build-zip.php ),
+# one path from the root of the plugin per line, a folder with all its content.
+# The format of WP-CLI dist-archive and of the deploy actions for GitHub.
+
+/.git
+/.github
+/.gitattributes
+/.gitignore
+/.distignore
+
+# Banners, icons and screenshots go to /assets/ in SVN, not to trunk/.
+/assets/img
+
+/bin
+/dist
+/tests
+/phpunit.xml.dist

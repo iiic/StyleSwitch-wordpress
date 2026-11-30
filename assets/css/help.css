@@ -1,0 +1,190 @@
+/*
+ * Help page of the plugin ( includes/class-help.php ), only in the administration.
+ * Colors of the WordPress admin palette.
+ */
+
+.style-switch-help .postbox {
+	margin-top: 12px;
+}
+.style-switch-help .postbox > .inside {
+	margin: 0;
+	padding: 4px 24px 16px;
+}
+
+/* the text – shorter lines read better */
+.style-switch-help-body {
+	max-width: 52rem;
+	font-size: 14px;
+	line-height: 1.6;
+}
+.style-switch-help-body p {
+	font-size: inherit;
+	line-height: inherit;
+}
+.style-switch-help-body .style-switch-help-lead {
+	font-size: 1.15em;
+}
+.style-switch-help-body > h2 {
+	margin: 2.2em 0 .6em;
+	padding-top: 1em;
+	border-top: 1px solid #dcdcde;
+	font-size: 1.4em;
+	scroll-margin-top: 48px; /* a link from the contents must not end under the admin bar */
+}
+.style-switch-help-body h3 {
+	margin: 1.6em 0 .4em;
+	font-size: 1.1em;
+	scroll-margin-top: 48px;
+}
+.style-switch-help-body ul,
+.style-switch-help-body ol {
+	margin: .5em 0 1em 2em;
+}
+.style-switch-help-body ul {
+	list-style: disc; /* the administration hides the bullets otherwise */
+}
+.style-switch-help-body li {
+	margin-bottom: .4em;
+}
+.style-switch-help-body li > ul {
+	margin-top: .4em;
+}
+.style-switch-help-actions .button {
+	margin: 0 6px 6px 0;
+}
+
+/* code */
+.style-switch-help-body pre {
+	margin: .5em 0 1em;
+	padding: 10px 14px;
+	overflow-x: auto;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-left: 4px solid #2271b1;
+	white-space: pre;
+	tab-size: 4;
+}
+.style-switch-help-body pre code {
+	padding: 0;
+	background: none;
+	font-size: 13px;
+	line-height: 1.5;
+}
+.style-switch-help-body code {
+	overflow-wrap: anywhere; /* long names must not widen the page */
+}
+.style-switch-help-body kbd {
+	padding: 1px 6px;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	background: #fff;
+	box-shadow: 0 1px 0 #c3c4c7;
+	font-size: .9em;
+}
+
+/* link to another site */
+.style-switch-help-body a .dashicons-external {
+	width: 1em;
+	height: 1em;
+	margin-left: 2px;
+	font-size: 1em;
+	vertical-align: -.1em;
+	text-decoration: none;
+}
+
+/* contents */
+.style-switch-help-contents {
+	margin: 1.5em 0;
+	padding: 12px 16px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+}
+.style-switch-help-body .style-switch-help-contents ul {
+	margin: .5em 0 0 1.5em;
+	columns: 2 18rem;
+}
+
+/* notices ( tip, warning ) */
+.style-switch-help-body .notice.inline {
+	margin: 1em 0;
+}
+
+/* status on this site */
+.style-switch-help-status {
+	margin: .5em 0 1em;
+}
+.style-switch-help-status th {
+	width: 15em;
+	font-weight: 600;
+}
+.style-switch-help-status .dashicons {
+	vertical-align: -5px;
+}
+.style-switch-help-status .is-ok .dashicons {
+	color: #00a32a;
+}
+.style-switch-help-status .is-todo .dashicons {
+	color: #dba617;
+}
+.style-switch-help-status .is-info .dashicons {
+	color: #72aee6;
+}
+
+/* settings with their explanation */
+.style-switch-help-definitions dt {
+	margin-top: .8em;
+	font-weight: 600;
+}
+.style-switch-help-definitions dd {
+	margin: .2em 0 0 1.5em;
+}
+.style-switch-help-definitions dd > ul {
+	margin-top: .3em;
+}
+
+/* preview of the form controls */
+.style-switch-help-previews {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	gap: 12px;
+	margin: 1em 0 1.5em;
+}
+.style-switch-help-preview {
+	margin: 0;
+	padding: 12px 16px 16px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+.style-switch-help-preview figcaption {
+	margin-bottom: 10px;
+	color: #50575e;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .03em;
+}
+.style-switch-help-preview style-switch {
+	display: block;
+}
+.style-switch-help-preview style-switch > label:not(.style-switch-toggle) > :first-child {
+	display: block;
+	margin-bottom: 4px;
+}
+.style-switch-help-body .style-switch-help-preview ul {
+	margin: .4em 0 0;
+	list-style: none;
+}
+.style-switch-help-preview h2,
+.style-switch-help-preview h3,
+.style-switch-help-preview h4,
+.style-switch-help-preview h5,
+.style-switch-help-preview h6 {
+	margin: 0 0 4px;
+	padding: 0;
+	border: 0;
+	font-size: 14px;
+}
+.style-switch-help-preview .description {
+	margin: 0;
+}

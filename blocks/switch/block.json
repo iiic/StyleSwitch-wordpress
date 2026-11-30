@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "style-switch/switch",
+	"version": "1.0.0",
+	"title": "StyleSwitch – light / dark",
+	"category": "widgets",
+	"icon": "admin-appearance",
+	"description": "Lets visitors switch the site between the light and the dark color scheme.",
+	"keywords": [ "dark mode", "color scheme", "night mode" ],
+	"textdomain": "style-switch",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"format": {
+			"type": "string",
+			"enum": [ "switch", "select", "radioList" ],
+			"default": "switch"
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": [ "style-switch-switch", "file:./editor.css" ]
+}

@@ -1,0 +1,19 @@
+/*
+ * Preview of the block StyleSwitch in the editor ( Help::print_preview() ), the look of the switch is in
+ * assets/css/switch.css. The same layout as the preview on the help page ( assets/css/help.css ).
+ */
+.wp-block-style-switch-switch style-switch {
+	display: block;
+}
+.wp-block-style-switch-switch style-switch > label:not(.style-switch-toggle) > :first-child {
+	display: block;
+	margin-bottom: 4px;
+}
+.wp-block-style-switch-switch style-switch ul {
+	margin: .4em 0 0;
+	padding: 0;
+	list-style: none;
+}
+.wp-block-style-switch-switch style-switch :is(h2, h3, h4, h5, h6) {
+	margin: 0 0 4px;
+}

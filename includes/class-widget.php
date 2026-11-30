@@ -57,23 +57,16 @@ class Widget extends \WP_Widget {
 	 * @param array $instance Settings of the widget instance.
 	 */
 	public function widget( $args, $instance ) {
-		static $is_rendered = false;
-
-		// StyleSwitch reads one set of settings and fills only the first container on the page.
-		if ( $is_rendered || count( get_styles() ) < 2 ) {
+		// Empty when a switch is already on the page ( StyleSwitch fills only the first one ) or there are fewer than
+		// two styles. A widget which is not saved in a widget area yet ( a preview ) or printed by the_widget()
+		// enqueues its assets itself.
+		$html = render_switch( (array) $instance );
+		if ( '' === $html ) {
 			return;
 		}
-		$is_rendered = true;
 
 		echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup of the widget area from the theme.
-		wp_print_inline_script_tag(
-			(string) wp_json_encode( get_library_settings( (array) $instance ) ),
-			array(
-				'type' => 'application/json',
-				'id'   => SETTINGS_ELEMENT_ID,
-			)
-		);
-		echo '<style-switch></style-switch>';
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON in a script element ( wp_get_inline_script_tag() ) and an empty element, see render_switch().
 		echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup of the widget area from the theme.
 	}
 
@@ -106,9 +99,13 @@ class Widget extends \WP_Widget {
 				<?php endforeach; ?>
 			</select>
 		</p>
-		<p class="description"><?php esc_html_e( 'Only one StyleSwitch widget is shown on a page. Visitors without JavaScript or with a browser without the Cookie Store API do not see it.', 'style-switch' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Only one switch is shown on a page ( widget, block or shortcode ). Visitors without JavaScript, with an older browser or on a site without HTTPS do not see it.', 'style-switch' ); ?></p>
 		<?php if ( current_user_can( Settings::CAPABILITY ) ) : ?>
-			<p><a href="<?php echo esc_url( Settings::get_page_url() ); ?>"><?php esc_html_e( 'More settings: Settings → StyleSwitch', 'style-switch' ); ?></a></p>
+			<p>
+				<a href="<?php echo esc_url( Settings::get_page_url() ); ?>"><?php esc_html_e( 'More settings: Settings → StyleSwitch', 'style-switch' ); ?></a>
+				·
+				<a href="<?php echo esc_url( Help::get_page_url() ); ?>"><?php esc_html_e( 'Help', 'style-switch' ); ?></a>
+			</p>
 		<?php endif; ?>
 		<?php
 		return '';
