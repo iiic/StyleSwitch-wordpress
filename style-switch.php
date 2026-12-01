@@ -14,23 +14,6 @@
  * Domain Path:       /languages
  *
  * @package StyleSwitch
- *
- * @todo : [2026-11-22] Vydání na wordpress.org – před nahráním ZIPu ( https://wordpress.org/plugins/developers/add/ ):
- *         1. Plugin URI vracela 404 – po zveřejnění stránky ověřit, že odpovídá a je o pluginu.
- *         2. ZIP: php bin/build-zip.php → dist/style-switch-{verze}.zip, bez souborů z .distignore ( vývojové soubory,
- *            assets/img – bannery, ikony a screenshoty patří do SVN /assets/ ) a bez těchto @todo.
- *         3. Licence: přibalená knihovna assets/js/style-switch.js má v hlavičce jen CC-BY-SA-4.0, ta je jen
- *            jednosměrně kompatibilní s GPLv3 – recenzent se může ptát. Odpověď je v readme.txt → Credits; dotaz by
- *            odpadl, kdyby byla knihovna StyleSwitch duálně licencovaná i v upstream repozitáři.
- * @todo : [2026-11-30] Vydání na wordpress.org – hned po nahrání ZIPu: slug se tvoří z Plugin Name, ze „StyleSwitch“
- *         vznikne „styleswitch“. Na stránce odeslaného pluginu ho ( jednou, dokud nezačne recenze ) změnit na
- *         „style-switch“ – musí se shodovat s Text Domain, jinak plugin nepůjde překládat na translate.wordpress.org.
- *         Když už odkaz na změnu nebude, napsat o změnu v odpovědi na e-mail z recenze ( po schválení už nejde ).
- * @todo : [2026-11-22] Vydání na wordpress.org – po schválení:
- *         1. SVN klient ( TortoiseSVN nebo svn z příkazové řádky ), SVN heslo z profilu na wordpress.org
- *            a zapnuté dvoufázové ověření ( povinné pro účty s přístupem do SVN ).
- *         2. SVN: trunk/ = obsah ZIPu z bin/build-zip.php, tags/1.0.0/ = kopie trunku, assets/ = obsah assets/img.
- *         3. U obrázků v SVN svn propset svn:mime-type image/png *.png, jinak se v katalogu stahují místo zobrazení.
  */
 
 namespace StyleSwitch;
@@ -47,8 +30,8 @@ const PLUGIN_FILE = __FILE__;
 const LIBRARY_VERSION = '1.4.2';
 
 /**
- * The StyleSwitch library, style-switch.mjs in the library. Bundled with the extension .js, because some servers do not
- * send .mjs files as JavaScript and browsers refuse such a module.
+ * The StyleSwitch library ( style-switch.mjs in the library ). The extension .js is sent as JavaScript by every server,
+ * browsers refuse a module sent with another type.
  */
 const LIBRARY_FILE = 'assets/js/style-switch.js';
 

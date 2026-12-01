@@ -27,7 +27,16 @@ jobs:
         run: |
           node --check assets/js/early-choice.js
           node --check assets/js/style-switch-cookie-listener-example.js
-          node --check assets/js/style-switch.mjs
+          node --check assets/js/style-switch.js
+          node --check blocks/switch/index.js
+      - name: Check block.json
+        run: php -r 'json_decode( file_get_contents( "blocks/switch/block.json" ), false, 512, JSON_THROW_ON_ERROR );'
+      - name: Build the plugin ZIP
+        run: php bin/build-zip.php
+      - uses: actions/upload-artifact@v4
+        with:
+          name: style-switch-zip
+          path: dist/*.zip
 
   wordpress-tests:
     name: WordPress ${{ matrix.wordpress }} / PHP ${{ matrix.php }}

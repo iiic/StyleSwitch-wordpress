@@ -68,8 +68,8 @@ final class Block {
 	}
 
 	/**
-	 * Hides the widget in the block inserter of the widget areas, the block replaces it there. Placed widgets keep
-	 * working, the classic widget screen still offers the widget.
+	 * Hides the widget in the block inserter of the widget areas, the block is offered there. The classic widget screen
+	 * offers the widget.
 	 *
 	 * @param string[] $widget_types Id bases of the widgets hidden from the Legacy Widget block.
 	 * @return string[]

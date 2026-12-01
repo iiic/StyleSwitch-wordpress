@@ -25,6 +25,14 @@ class Test_StyleSwitch_Release_Metadata extends WP_UnitTestCase {
 		$this->assertNotSame( '', $this->get_readme_header( $readme, 'Contributors' ) );
 	}
 
+	public function test_block_and_plugin_versions_match(): void {
+		$plugin = get_file_data( dirname( __DIR__ ) . '/style-switch.php', array( 'Version' => 'Version' ) );
+		$block  = json_decode( (string) file_get_contents( dirname( __DIR__ ) . '/blocks/switch/block.json' ), true );
+
+		$this->assertIsArray( $block );
+		$this->assertSame( $plugin['Version'], $block['version'] ?? null );
+	}
+
 	/**
 	 * Reads a key from the readme.txt header.
 	 */
