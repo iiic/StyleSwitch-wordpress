@@ -33,8 +33,14 @@ final class Placements {
 	public static function get_widget_areas(): array {
 		global $wp_registered_sidebars;
 
+		// The option is read directly: wp_get_sidebars_widgets() is private to WordPress core.
+		$sidebars_widgets = get_option( 'sidebars_widgets', array() );
+		if ( ! is_array( $sidebars_widgets ) ) {
+			return array();
+		}
+
 		$placed = array();
-		foreach ( wp_get_sidebars_widgets() as $sidebar_id => $widget_ids ) {
+		foreach ( $sidebars_widgets as $sidebar_id => $widget_ids ) {
 			// Inactive widgets and widgets of areas the theme does not register are not shown.
 			if ( 'wp_inactive_widgets' === $sidebar_id || ! isset( $wp_registered_sidebars[ $sidebar_id ] ) || ! is_array( $widget_ids ) ) {
 				continue;

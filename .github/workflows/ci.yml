@@ -68,7 +68,13 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           extensions: mbstring, mysqli
-          tools: phpunit:9.6
+          tools: phpunit:9.6, composer
+      - name: Install PHPUnit Polyfills
+        # The WordPress test suite requires them since WordPress 5.9; its bootstrap reads the path from the environment.
+        run: |
+          mkdir -p "$RUNNER_TEMP/polyfills"
+          composer require --no-interaction --no-progress --working-dir="$RUNNER_TEMP/polyfills" yoast/phpunit-polyfills:^1.1
+          echo "WP_TESTS_PHPUNIT_POLYFILLS_PATH=$RUNNER_TEMP/polyfills/vendor/yoast/phpunit-polyfills" >> "$GITHUB_ENV"
       - name: Install WordPress test suite
         run: |
           curl -sSf https://raw.githubusercontent.com/wp-cli/scaffold-command/master/templates/install-wp-tests.sh -o /tmp/install-wp-tests.sh

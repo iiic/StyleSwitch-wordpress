@@ -84,7 +84,7 @@ const BLOCK_NAME = 'style-switch/switch';
 /** Tag of the shortcode. */
 const SHORTCODE = 'style_switch';
 
-/** Action fired when the switch is output, StyleSwitch fills only the first one on a page. */
+/** Action fired when the switch is output, StyleSwitch fills only the first one on a page. Fired as a literal in render_switch(). */
 const RENDERED_ACTION = 'style_switch_rendered';
 
 /** Output formats of StyleSwitch ( StyleSwitch.OUTPUT_FORMATS ). */
@@ -709,7 +709,7 @@ function render_switch( array $instance ): string {
 	 *
 	 * @param array $instance Title and format of the switch.
 	 */
-	do_action( RENDERED_ACTION, $instance );
+	do_action( 'style_switch_rendered', $instance ); // The literal RENDERED_ACTION: coding standards check hook names only as literals.
 
 	return $html;
 }
