@@ -1205,7 +1205,7 @@ final class Help {
 			sprintf(
 				/* translators: %s: link to the documentation of the StyleSwitch library */
 				__( 'More is in the file readme.txt of the plugin and in the %s.', 'style-switch' ),
-				self::external_link( 'https://github.com/iiic/StyleSwitch#readme', __( 'documentation of StyleSwitch', 'style-switch' ) )
+				self::external_link( 'https://github.com/iiic/StyleSwitch-wordpress#readme', __( 'documentation of StyleSwitch', 'style-switch' ) )
 			)
 		);
 	}

@@ -700,7 +700,7 @@ final class Settings {
 				·
 				<a href="<?php echo esc_url( Help::get_page_url() ); ?>"><?php esc_html_e( 'Help for beginners', 'style-switch' ); ?></a>
 				·
-				<a href="https://github.com/iiic/StyleSwitch#readme" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Documentation of StyleSwitch', 'style-switch' ); ?></a>
+				<a href="https://github.com/iiic/StyleSwitch-wordpress#readme" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Documentation of StyleSwitch', 'style-switch' ); ?></a>
 			</p>
 			<?php if ( ! Placements::is_placed() ) : ?>
 				<div class="notice notice-warning inline">
