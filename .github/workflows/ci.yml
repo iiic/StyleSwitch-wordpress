@@ -70,7 +70,8 @@ jobs:
           extensions: mbstring, mysqli
           tools: phpunit:9.6, composer
       - name: Install PHPUnit Polyfills
-        # The WordPress test suite requires them since WordPress 5.9; its bootstrap reads the path from the environment.
+        # The WordPress test suite requires them since WordPress 5.9. tests/bootstrap.php turns this
+        # environment variable into the WP_TESTS_PHPUNIT_POLYFILLS_PATH constant the WP bootstrap reads.
         run: |
           mkdir -p "$RUNNER_TEMP/polyfills"
           composer require --no-interaction --no-progress --working-dir="$RUNNER_TEMP/polyfills" yoast/phpunit-polyfills:^1.1
