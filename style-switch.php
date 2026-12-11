@@ -3,7 +3,7 @@
  * Plugin Name:       StyleSwitch
  * Plugin URI:        https://iiic.dev/style-switch
  * Description:       A widget, a block and a shortcode that let visitors switch the site between a light and a dark color scheme. Built on the StyleSwitch library: alternate style sheets, prefers-color-scheme and a cookie with the visitor's choice.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            ic
@@ -11,7 +11,6 @@
  * License:           GPL-2.0-or-later OR CC-BY-SA-4.0
  * License URI:       https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * Text Domain:       style-switch
- * Domain Path:       /languages
  *
  * @package StyleSwitch
  */
@@ -21,7 +20,7 @@ namespace StyleSwitch;
 defined( 'ABSPATH' ) || exit;
 
 /** Version of this plugin. */
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 
 /** Main file of the plugin. */
 const PLUGIN_FILE = __FILE__;
@@ -171,17 +170,6 @@ Settings::init();
 Block::init();
 Shortcode::init();
 Help::init();
-
-/**
- * Loads the translations bundled in the folder languages ( style-switch-{locale}.l10n.php or .mo ).
- *
- * Translations from translate.wordpress.org ( wp-content/languages/plugins ) take precedence, the bundled ones are
- * used for languages without them. Hooked before widgets_init ( init, priority 1 ), the widget translates its name.
- */
-function load_textdomain(): void {
-	load_plugin_textdomain( 'style-switch', false, dirname( plugin_basename( PLUGIN_FILE ) ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- bundled translations.
-}
-add_action( 'init', __NAMESPACE__ . '\\load_textdomain', 0 );
 
 /**
  * Style sheets the visitor can switch between, in the order they are offered in the widget.

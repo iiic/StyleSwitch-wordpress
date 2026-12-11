@@ -4,7 +4,7 @@ Tags: dark mode, color scheme, style switcher, alternate stylesheet, widget
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later OR CC-BY-SA-4.0
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ StyleSwitch adds a switch ( or a drop-down list, or radio buttons ) for the colo
 * It uses the browser's native alternate style sheets, so Firefox users can also switch in View → Page Style.
 * Settings → StyleSwitch offers the settings of the StyleSwitch library: the default style, names of the styles, all texts, the cookie, the page without CSS ( also automatically for the CSS Naked Day ) and the markup of the form control.
 * A help page for beginners ( the link "Help" at the plugin on the Plugins screen ): how to put the switch on the site step by step, what each setting means, troubleshooting, a preview of the form controls with your texts and the status of your site – where the switch is, whether the colors of your theme switch, whether the site runs on HTTPS, whether a page cache needs a different setting.
-* Translated into Czech, the language follows the language of WordPress ( of the site, in the administration of the user ).
+* Translations from the WordPress.org community follow the language of WordPress ( of the site, in the administration of the user ).
 * No external requests, no tracking, no dependencies.
 
 The plugin is a WordPress wrapper of the [StyleSwitch](https://github.com/iiic/StyleSwitch-wordpress) library ( version 1.4.2, bundled without changes ).
@@ -94,7 +94,7 @@ Yes, with two conditions. Return false from the filter `style_switch_apply_choic
 
 = How do I translate the plugin? =
 
-On [translate.wordpress.org](https://translate.wordpress.org/), translations from there are installed automatically and take precedence. The plugin also bundles translations in the folder `languages` ( Czech ), `languages/style-switch.pot` is the template for new ones.
+On [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/style-switch/). WordPress installs the translations from there automatically.
 
 = Why are some settings of StyleSwitch missing? =
 
@@ -107,8 +107,11 @@ The plugin depends on a few of them ( the id of the settings element, the contai
 
 == Changelog ==
 
+= 1.0.1 =
+* Translations are installed from translate.wordpress.org, the plugin no longer bundles its own.
+
 = 1.0.0 =
-* First version, StyleSwitch library 1.4.2: block, widget and shortcode, settings page, help page for beginners with the status of the site, the choice applied on the server ( or by an inline script when the HTML is cached ), Czech translation.
+* First version, StyleSwitch library 1.4.2: block, widget and shortcode, settings page, help page for beginners with the status of the site, the choice applied on the server ( or by an inline script when the HTML is cached ).
 
 == License ==
 

@@ -35,21 +35,14 @@ final class Block {
 	}
 
 	/**
-	 * Registers the block from blocks/switch/block.json, with the translations bundled in the folder languages for its
-	 * script in the editor.
+	 * Registers the block from blocks/switch/block.json. WordPress sets the translations of its script in the editor
+	 * itself, from the textdomain in block.json ( the script depends on wp-i18n ).
 	 */
 	public static function register(): void {
-		$block_type = register_block_type(
+		register_block_type(
 			dirname( PLUGIN_FILE ) . '/blocks/switch',
 			array( 'render_callback' => array( self::class, 'render' ) )
 		);
-		if ( ! $block_type instanceof \WP_Block_Type ) {
-			return;
-		}
-		foreach ( $block_type->editor_script_handles as $handle ) {
-			// Translations from translate.wordpress.org are used too, the bundled ones are found first.
-			wp_set_script_translations( $handle, 'style-switch', dirname( PLUGIN_FILE ) . '/languages' );
-		}
 	}
 
 	/**
