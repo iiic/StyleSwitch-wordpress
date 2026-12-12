@@ -2,7 +2,7 @@
 Contributors: iiic
 Tags: dark mode, color scheme, style switcher, alternate stylesheet, widget
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.1
 License: GPL-2.0-or-later OR CC-BY-SA-4.0
